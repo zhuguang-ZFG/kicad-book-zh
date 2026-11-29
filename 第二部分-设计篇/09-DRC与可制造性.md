@@ -79,6 +79,7 @@ kicad-ch09-drc
 kicad-cli pcb drc usb_breath_led.kicad_pcb \
   --output drc.rpt \
   --severity-all \
+  --refill-zones \
   --schematic-parity \
   --exit-code-violations
 ```
@@ -92,6 +93,8 @@ kicad-cli pcb drc usb_breath_led.kicad_pcb \
 - `--severity-exclusions`：把已排除项也写进报告；配合 `--severity-all` 可看到全部严重程度的结果。
 
 在 CI 里，通常先跑 ERC，再跑 DRC，最后才导出制造文件。顺序不能反：文件导出后再发现 DRC 错误，已经浪费了一次构建。注意退出码 0 只表示“没有违反已配置的规则”，不是“电路电气正确”。
+
+若随后导出 Gerber，使用 `--check-zones`；DRC 与 Gerber 都基于同一份未修改板文件刷新，源板不会被改写。
 
 ## 9.4 DFM：工厂关心什么
 

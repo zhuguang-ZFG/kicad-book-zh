@@ -53,7 +53,7 @@ usb_breath_led/
 
 | 扩展名 | 内容 | 格式 | 谁生成 | 分发 |
 | --- | --- | --- | --- | --- |
-| `.kicad_dru` | 针对某个 `.kicad_pcb` 的<span class="nw">自定义</span>设计规则 | 规则文本 | Board Setup → Custom Rules / 图形设计规则编辑器 | 用了才提交 |
+| `.kicad_dru` | 针对某个 `.kicad_pcb` 的<span class="nw">自定义</span>设计规则 | s-expression | Board Setup → Custom Rules / 图形设计规则编辑器 | 用了才提交 |
 | `.kicad_wks` | 图纸（页面布局：图框与标题栏）描述文件 | KiCad 文本格式 | 图纸编辑器（Drawing Sheet Editor） | 用了才提交 |
 | `.kicad_jobset` | 输出作业集 | JSON | **项目管理器 File → New Jobset File…**，在项目管理器标签页编辑 | 用了才提交 |
 | `.kicad_prl` | 本机界面状态（层可见性、选择过滤器等） | JSON | 自动生成 | **不提交、不分发** |
@@ -162,10 +162,10 @@ usb_breath_led/
 
 ## B.6 版本与兼容性
 
-- 主版本（10.0 → 11.0）可能改变文件格式；
-- 点版本（10.0.1 → 10.0.8）只修 bug，不改格式；
-- 新版本能打开旧文件，旧版本不能打开新主版本保存的文件；
-- 库格式在 KiCad 6 有过一次大迁移，旧库需要升级。
+- 主版本（`10.0 → 11.0`）带来新功能与重大变化，几乎总会修改文件格式。
+- 次版本（`10.0 → 10.1`）较少见，可包含较复杂的修复；点版本（`10.0.0 → 10.0.8`）只含 bug 修复，官方保证不会破坏文件兼容性。不要把“不破坏兼容”写成“任何格式字段都绝不变”。
+- 新版本通常能打开旧版本创建的文件（向后兼容）；但文件一旦由新主版本编辑并保存，旧主版本就不能打开（不向前兼容）。升级前先备份整个工程。
+- 符号库格式在 KiCad 6.0 迁移过一次；更早的库需要升级后才能继续编辑，未迁移的库可以只读打开和使用。
 
 升级流程：
 
@@ -211,4 +211,7 @@ usb_breath_led/
 - 库表与路径变量：`https://docs.kicad.org/10.0/en/eeschema/eeschema.html` → *Managing symbol libraries*；`https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html` → *Managing footprint libraries* / *Path variable substitution*。
 - 3D 模型与本地历史：`https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html` → *3D models (STEP / GLB / BREP / XAO / PLY / STL / STPZ / U3D / PDF)*；`https://docs.kicad.org/10.0/en/kicad/kicad.html` → *Project backups and autosave*。
 - `.kicad_wks`：`https://docs.kicad.org/10.0/en/pl_editor/pl_editor.html` → *Introduction to the KiCad Drawing Sheet Editor*。
+- `.kicad_dru` 的规则语言：`https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html` → *Custom design rules* / *Custom rule syntax*（明确说明基于 s-expressions）。
+- 版本号与文件兼容性：`https://docs.kicad.org/10.0/en/introduction/introduction.html` → *Installing and Upgrading KiCad* / *Migrating from Previous Versions*。
+- 稳定版格式变更边界：`https://dev-docs.kicad.org/en/rules-guidelines/release-policy/index.html` → *Versioning Scheme* / *Restrictions*。
 

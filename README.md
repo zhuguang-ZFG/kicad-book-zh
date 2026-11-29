@@ -16,6 +16,9 @@ PYTHONPATH=. python -m yuyu_book --mermaid source
 # 构建 PDF
 PYTHONPATH=. python -m yuyu_book --mermaid source --pdf
 
+# 构建 EPUB（需要 Pandoc）
+pandoc dist/kicad-book-zh.html -o dist/kicad-book-zh.epub --toc
+
 # 内容检查
 python ../tools/check_book.py
 ```
@@ -60,7 +63,7 @@ python ../tools/check_book.py
 - ✅ 符合 KiCad 10.0.8 官方文档与社区规范，标注版本差异；
 - ✅ 单文件 HTML 与 PDF 均已构建；HTML 便于检索，PDF 便于打印；
 - ✅ 内容事实检查脚本，自动验证引脚映射、文件存在性、格式约束；
-- ✅ 基于 yuyu-book 构建器，HTML 与 PDF 均可本地重建。
+- ✅ 基于 yuyu-book 构建器，HTML 与 PDF 均可本地重建；EPUB 可由 Pandoc 从 HTML 转换。
 
 ## 已通过检查
 
@@ -69,12 +72,13 @@ python ../tools/check_book.py
 - 所有插图引用存在，符合 SVG 安全契约（无脚本/样式/id/href）；
 - 制造文件命令与 KiCad 10.0 CLI 文档逐项核对；
 - ERC/DRC 规则与流程按官方文档整理；
-- 参考来源在来源页列出；v0.1.4 发布 PDF 无空白页，共 209 页、25 个书签；本地开发构建的小节书签、目录、页码与版面检查通过。
+- 参考来源在来源页列出；v0.1.4 发布 PDF 无空白页，共 209 页、25 个书签；2026-11-29 开发构建复验确认 HTML 元数据与书稿清单一致，PDF 无空白页，共 211 页、228 个书签。
 
 ## 构建产物
 
-- HTML：`yuyu-book/dist/kicad-book-zh.html`（约 6.6MB，单文件可离线阅读）；
-- PDF：发布版 209 页，约 26.4MB，25 个书签，见 [Releases](https://github.com/zhuguang-ZFG/kicad-book-zh/releases/latest)；当前开发构建 210 页、228 个书签（新增 203 个小节入口），本地重建输出为 `yuyu-book/dist/kicad-book-zh.pdf`；
+- HTML：`yuyu-book/dist/kicad-book-zh.html`（约 6.7MB，单文件可离线阅读）；
+- PDF：发布版 209 页，约 26.4MB，25 个书签，见 [Releases](https://github.com/zhuguang-ZFG/kicad-book-zh/releases/latest)；当前开发构建 211 页、约 15.0MB、228 个书签（新增 203 个小节入口），本地重建输出为 `yuyu-book/dist/kicad-book-zh.pdf`；
+- EPUB：`yuyu-book/dist/kicad-book-zh.epub`（约 4.3MB，由 Pandoc 从单文件 HTML 转换）；
 - 交互附件：[第 12 章首次上电练习](docs/interactive/ch12-first-power-up.html)，离线单文件，书外可选练习，不进入 PDF；
 - 插图：`yuyu-book/illustrations/`，包含可独立引用的 SVG 与已署名的实物照片；官方截图在 `yuyu-book/screenshots/`；
 - 案例：`usb_breath_led` 为书中教学案例，不随书附带工程文件。
