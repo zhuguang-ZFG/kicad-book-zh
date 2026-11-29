@@ -60,10 +60,10 @@ def fig(name, w, h, fn):
 # ---- preface ----------------------------------------------------------
 def learning_path(a):
     stages = [
-        ("画图", "第 1—4 章", "ERC 通过的原理图"),
-        ("设计", "第 5—9 章", "通过 DRC 的两层板"),
-        ("制造", "第 10—12 章", "制造文件齐全"),
-        ("系统", "第 13—15 章", "仿真 · 库 · 自动化"),
+        ("入门", "第 1—4 章", "ERC 通过的原理图"),
+        ("独立设计", "第 5—9 章", "通过 DRC 的两层板"),
+        ("制造验证", "第 10—12 章", "制造文件齐全"),
+        ("工程化", "第 13—15 章", "仿真 · 库 · 自动化"),
     ]
     xs = [28, 198, 368, 538]
     ys = [134, 112, 90, 68]
@@ -73,7 +73,7 @@ def learning_path(a):
         a.rect(x, y, 150, 100, width=2.0, radius=5)
         a.circle(x + 18, y + 18, 9, width=1.4, opacity=.65)
         a.text(x + 18, y + 22, str(i + 1), size=10, opacity=.6)
-        a.text(x + 90, y + 25, stage, size=15)
+        a.text(x + 86, y + 25, stage, size=14)
         a.text(x + 75, y + 49, chapters, size=11, opacity=.6)
         a.line(x + 12, y + 62, x + 138, y + 62, width=1.0, opacity=.3)
         a.text(x + 75, y + 83, outcome, size=10, opacity=.6)
@@ -84,21 +84,72 @@ def learning_path(a):
 
 # ---- chapter 1 ---------------------------------------------------------
 def ch01_flow(a):
-    a.text(360, 30, "制造文件有两个直接来源：板图输出制造数据，原理图输出 BOM", size=14,
-           opacity=.62)
-    box(a, 24, 76, 192, 82, "原理图", "电气连接 · 器件字段", fs=15)
-    box(a, 252, 76, 192, 82, "PCB", "封装 · 板框 · 铜与规则", fs=15)
-    box(a, 484, 48, 212, 75, "制造数据", "Gerber · Drill · POS", fs=14)
-    box(a, 484, 148, 212, 68, "BOM", "Reference · Value · MPN", fs=14)
-    a.arrow(218, 116, 248, 116, width=1.8, head=5)
-    a.arrow(446, 94, 480, 84, width=1.8, head=4)
-    a.arrow(216, 148, 236, 203, width=1.4, head=4)
-    a.arrow(238, 203, 480, 187, width=1.4, head=4)
-    box(a, 256, 236, 184, 46, "符号库 / 封装库", fs=14)
-    a.arrow(280, 233, 176, 163, width=1.3, head=4)
-    a.arrow(416, 233, 404, 163, width=1.3, head=4)
-    a.text(360, 322, "库提供设计对象定义；同步、导出后，仍须核对规则、装配范围与工厂模板。", size=12,
-           opacity=.55)
+    a.text(360, 28, "从设计数据到制造交付", size=14, opacity=.7)
+
+    # Schematic sheet with a small electrical intent sketch.
+    a.rect(70, 64, 220, 96, width=1.8, radius=3)
+    a.line(270, 64, 290, 84, width=1.2, opacity=.6)
+    a.line(270, 64, 270, 84, width=1.2, opacity=.6)
+    a.line(270, 84, 290, 84, width=1.2, opacity=.6)
+    a.text(180, 84, "原理图", size=14)
+    a.line(96, 118, 136, 118, width=1.4)
+    a.path("M136 118l8-6 8 12 8-12 8 12 8-12 8 6", width=1.4)
+    a.line(176, 118, 216, 118, width=1.4)
+    a.line(226, 108, 226, 128, width=1.4)
+    a.line(232, 108, 232, 128, width=1.4)
+    a.line(216, 118, 226, 118, width=1.4)
+    a.line(232, 118, 250, 118, width=1.4)
+    a.rect(250, 104, 36, 28, width=1.4, radius=2)
+    a.text(180, 150, "电气连接 · 器件字段", size=10, opacity=.75)
+
+    # PCB board with copper traces, pads and a device.
+    a.rect(430, 64, 220, 96, width=2.0, radius=6)
+    for x, y in ((450, 84), (630, 84), (450, 140), (630, 140)):
+        a.circle(x, y, 4, width=1.0, opacity=.6)
+    a.text(540, 84, "PCB", size=14)
+    a.path("M462 108h38v22h44v-18h34", width=1.3, opacity=.7)
+    a.path("M462 128h44v-18h38v18h34", width=1.3, opacity=.7)
+    a.rect(516, 100, 48, 40, width=1.6, radius=2)
+    for x in (506, 574):
+        for y in (108, 120, 132):
+            a.rect(x - 3, y - 2, 6, 4, width=.8, opacity=.6)
+    a.text(540, 152, "封装 · 板框 · 铜与规则", size=10, opacity=.75)
+
+    a.arrow(294, 112, 426, 112, width=1.8, head=5)
+    a.text(360, 102, "同步", size=10, opacity=.75)
+
+    # Outputs sit directly under their source document.
+    a.arrow(180, 164, 180, 190, width=1.4, head=4)
+    a.text(196, 181, "生成", size=9.5, anchor="start", opacity=.75)
+    a.arrow(540, 164, 540, 190, width=1.4, head=4)
+    a.text(556, 181, "导出", size=9.5, anchor="start", opacity=.75)
+
+    a.rect(120, 196, 160, 56, width=1.6, radius=3)
+    a.rect(170, 190, 60, 10, width=1.2, radius=2)
+    a.text(200, 214, "BOM", size=12)
+    a.line(132, 224, 268, 224, width=.8, opacity=.4)
+    a.text(200, 246, "Ref · Value · MPN", size=8.5, opacity=.75)
+
+    a.path("M390 212V202h48l12 10h150", width=1.6)
+    a.rect(390, 212, 210, 40, width=1.6, radius=2)
+    a.text(495, 228, "制造数据", size=12)
+    a.text(430, 244, "Gerber", size=9, opacity=.75)
+    a.text(495, 244, "Drill", size=9, opacity=.75)
+    a.text(560, 244, "POS", size=9, opacity=.75)
+
+    # Side drawers supply object definitions to both design documents.
+    a.rect(16, 196, 88, 56, width=1.4, radius=2)
+    a.line(24, 224, 96, 224, width=1.0, opacity=.5)
+    a.text(60, 216, "符号库", size=10, opacity=.75)
+    a.text(60, 240, "对象定义", size=8.5, opacity=.75)
+    a.rect(616, 196, 88, 56, width=1.4, radius=2)
+    a.line(624, 224, 696, 224, width=1.0, opacity=.5)
+    a.text(660, 216, "封装库", size=10, opacity=.75)
+    a.text(660, 240, "对象定义", size=8.5, opacity=.75)
+    a.arrow(60, 196, 110, 160, width=1.2, head=4)
+    a.arrow(660, 196, 610, 160, width=1.2, head=4)
+
+    a.text(360, 330, "库提供对象定义；同步、导出后仍须核对规则、装配范围与工厂模板。", size=11, opacity=.7)
 
 
 def ch01_toolmap(a):
@@ -246,50 +297,70 @@ def ch04_bom(a):
 
 
 def ch04_audit(a):
-    for x, lab in ((16, "顶视图"), (248, "侧视图"), (480, "核对项")):
-        a.rect(x, 36, 224, 226, width=1.0, opacity=.22, radius=3)
-        a.text(x + 112, 58, lab, size=13, opacity=.6)
+    a.text(360, 26, "SOIC-8 封装核对卡", size=15, opacity=.78)
+    a.path("M24 44H342Q346 44 346 48V238Q346 242 342 242H24Q20 242 20 238V48Q20 44 24 44Z",
+           width=1.2, opacity=.4)
+    a.path("M366 44H684Q688 44 688 48V238Q688 242 684 242H366Q362 242 362 238V48Q362 44 366 44Z",
+           width=1.2, opacity=.4)
+    a.circle(47, 64, 8, width=1.3)
+    a.text(47, 68, "1", size=9)
+    a.text(62, 68, "方向与编号", size=12, anchor="start", opacity=.78)
+    a.circle(389, 64, 8, width=1.3)
+    a.text(389, 68, "2", size=9)
+    a.text(404, 68, "尺寸与边界", size=12, anchor="start", opacity=.78)
 
-    # top view: body, pads, pin 1, pitch, body width
-    a.rect(64, 100, 128, 80, width=2.0, radius=2)
-    a.text(128, 145, "SOIC-8", size=10, opacity=.35)
+    # Top view rotated so pin 1 is at the upper right, matching the caption.
+    a.rect(94, 104, 154, 84, width=2.0, radius=3)
+    a.text(171, 151, "SOIC-8", size=13, opacity=.8)
     for i in range(4):
-        x = 64 + i * 34
-        a.rect(x, 86, 22, 14, width=1.4, radius=1)
-        a.rect(x, 180, 22, 14, width=1.4, radius=1)
-        a.text(x + 11, 80, str(4 - i), size=10, opacity=.55)
-        a.text(x + 11, 208, str(5 + i), size=10, opacity=.55)
-    a.dot(180, 112, 2.6)
-    a.line(75, 226, 109, 226, width=1.0, opacity=.5)
-    a.line(75, 222, 75, 230, width=1.0, opacity=.4)
-    a.line(109, 222, 109, 230, width=1.0, opacity=.4)
-    a.text(92, 246, "P1.27", size=10, opacity=.55)
-    a.line(208, 100, 208, 180, width=1.0, opacity=.5)
-    a.line(204, 100, 212, 100, width=1.0, opacity=.4)
-    a.line(204, 180, 212, 180, width=1.0, opacity=.4)
-    a.text(220, 140, "3.9", size=10, opacity=.55, rotate=90)
+        x = 108 + i * 38
+        a.rect(x, 90, 26, 14, width=1.6, radius=2)
+        a.rect(x, 188, 26, 14, width=1.6, radius=2)
+        a.text(x + 13, 84, str(4 - i), size=11, opacity=.8)
+        a.text(x + 13, 218, str(5 + i), size=11, opacity=.8)
+    a.dot(238, 113, 3)
+    a.line(242, 110, 264, 94, width=1.1, opacity=.7)
+    a.text(270, 94, "pin 1", size=10, anchor="start", opacity=.8)
+    a.path("M248 78H104Q94 78 94 88V194Q94 204 104 204H248V78",
+           width=1.0, opacity=.55, dash="4 5")
+    a.line(248, 78, 243, 85, width=1.0)
+    a.line(248, 78, 253, 85, width=1.0)
+    a.text(171, 239, "从 pin 1 逆时针核对 1 → 8", size=10, opacity=.78)
 
-    # side view: gull-wing leads, pads, courtyard
-    a.rect(268, 180, 180, 25, width=1.2, opacity=.6)
-    a.text(358, 198, "PCB", size=10, opacity=.4)
-    a.rect(310, 105, 95, 70, width=1.8, radius=2)
-    a.text(358, 145, "本体", size=10, opacity=.4)
-    a.poly([(310, 140), (290, 140), (290, 180)], width=1.8)
-    a.poly([(405, 140), (425, 140), (425, 180)], width=1.8)
-    a.rect(280, 176, 20, 10, width=1.2, radius=1)
-    a.rect(416, 176, 20, 10, width=1.2, radius=1)
-    a.rect(276, 92, 164, 124, width=1.0, dash="3 5", opacity=.5)
-    a.text(358, 84, "courtyard", size=10, opacity=.5)
-    a.text(358, 246, "器件允许占用的边界", size=10, opacity=.45)
+    # Side cross-section: direct leaders tie each check to the geometry.
+    a.rect(404, 178, 224, 18, width=1.6, opacity=.75, radius=2)
+    a.text(516, 191, "PCB", size=10, opacity=.8)
+    a.rect(458, 104, 116, 62, width=2.0, radius=3)
+    a.text(516, 140, "本体", size=11, opacity=.8)
+    a.poly([(458, 140), (436, 140), (436, 178)], width=1.8)
+    a.poly([(574, 140), (596, 140), (596, 178)], width=1.8)
+    a.rect(428, 174, 20, 10, width=1.4, radius=2)
+    a.rect(584, 174, 20, 10, width=1.4, radius=2)
+    a.rect(412, 88, 220, 118, width=1.2, dash="4 5", opacity=.6, radius=2)
+    a.text(380, 132, "引脚", size=9.5, anchor="start", opacity=.8)
+    a.line(405, 129, 436, 140, width=1.0, opacity=.7)
+    a.dot(436, 140, 1.8)
+    a.text(380, 170, "焊盘", size=9.5, anchor="start", opacity=.8)
+    a.line(405, 167, 438, 179, width=1.0, opacity=.7)
+    a.dot(438, 179, 1.8)
+    a.text(650, 104, "courtyard", size=9.5, opacity=.8)
+    a.text(650, 121, "允许占用边界", size=9, opacity=.8)
+    a.line(622, 95, 642, 101, width=1.0, opacity=.7)
+    a.text(650, 158, "3.9 × 4.9 mm", size=9.5, opacity=.8)
+    a.line(574, 112, 620, 136, width=1.0, opacity=.7)
+    a.text(650, 184, "P1.27 mm", size=9.5, opacity=.8)
 
-    rows = ("1 脚与丝印同向", "pad 编号逐脚对", "间距 / 本体量一遍", "courtyard 不压邻居")
-    for i, row in enumerate(rows):
-        y = 100 + i * 34
-        check(a, 498, y - 4, s=6)
-        a.text(516, y, row, size=10, anchor="start", opacity=.65)
-    a.text(592, 246, "名字相同 ≠ 封装相同", size=10, opacity=.5)
-
-    a.text(360, 288, "封装核对不是“看一眼”：方向、编号、尺寸、边界，四个都过才算分配完成。", size=12, opacity=.55)
+    checks = (("1", "方向", "pin 1 与丝印同向"),
+              ("2", "编号", "1→8 逐脚核对"),
+              ("3", "尺寸", "3.9×4.9 / P1.27"),
+              ("4", "边界", "courtyard 不压邻居"))
+    for i, (num, label, sub) in enumerate(checks):
+        x = 20 + i * 172
+        a.rect(x, 256, 160, 44, width=1.2, opacity=.55, radius=3)
+        a.circle(x + 17, 278, 9, width=1.3)
+        a.text(x + 17, 282, num, size=10)
+        a.text(x + 33, 274, label, size=11, anchor="start", opacity=.8)
+        a.text(x + 33, 291, sub, size=9.5, anchor="start", opacity=.78)
 
 
 # ---- chapter 5 ---------------------------------------------------------
@@ -478,6 +549,7 @@ def ch07_diff(a):
 
 # ---- chapter 8 ---------------------------------------------------------
 def ch08_pour(a):
+    a.text(360, 28, "GND 铺铜与缝合过孔", size=13, opacity=.55)
     board(a, 80, 44, 560, 200, r=8)
     # zone boundary
     a.path("M100 64Q110 58 122 64L600 64Q620 66 620 84L620 220Q618 232 604 232L110 232Q96 230 96 216L96 80Q96 66 100 64Z", width=1.0, opacity=.35, dash="4 5")
@@ -494,6 +566,17 @@ def ch08_pour(a):
         x1 = 330 + 5 * math.cos(math.radians(ang)); y1 = 210 + 5 * math.sin(math.radians(ang))
         x2 = 330 + 14 * math.cos(math.radians(ang)); y2 = 210 + 14 * math.sin(math.radians(ang))
         a.line(x1, y1, x2, y2, width=1.2)
+    # Symbol key: decode the three repeated marks without changing the board.
+    a.line(64, 258, 96, 258, width=1.0, dash="3 4", opacity=.55)
+    a.text(106, 262, "铺铜边界", size=10, anchor="start", opacity=.6)
+    a.circle(286, 258, 2.8, width=.8, opacity=.55)
+    a.circle(286, 258, .8, width=.6, fill="currentColor")
+    a.text(300, 262, "缝合过孔", size=10, anchor="start", opacity=.6)
+    a.circle(470, 258, 4.0, width=1.2)
+    a.line(466, 258, 474, 258, width=1.0)
+    a.line(470, 254, 470, 262, width=1.0)
+    a.text(492, 262, "热焊盘", size=10, anchor="start", opacity=.6)
+
     a.text(360, 278, "铺铜是“回流路径”，不是“把空白填满”；过孔缝合让地平面真正连成一片。", size=12, opacity=.55)
 
 
@@ -580,23 +663,48 @@ def ch09_dfm(a):
 
 
 def ch09_three_gates(a):
-    a.text(360, 30, "三道门都过，才叫“可以发板”", size=15, opacity=.55)
-    gates = [("DRC", "规则 · 连通 · 几何", "0 通过 / 5 违规", "只证明规则"),
-             ("电气确认", "接得对 · 值对 · 回流顺", "原理图 / 器件参数走查", "只证明意图"),
-             ("工厂能力", "线宽 · 环宽 · 阻焊桥", "DFM 表 + 工厂确认", "只证明工艺")]
+    a.text(360, 27, "三道门都过，才叫“可以发板”", size=15, opacity=.75)
+    gates = [("DRC", "规则 · 连通 · 几何", "0 通过 / 5 违规", "只覆盖工程规则"),
+             ("电气确认", "接得对 · 值对 · 回流顺", "原理图 / 器件参数走查", "只确认电气正确"),
+             ("工厂能力", "线宽 · 环宽 · 阻焊桥", "DFM 表 + 工厂确认", "只覆盖工艺能力")]
     for i, (title, l1, l2, tail) in enumerate(gates):
-        x = 55 + i * 215
-        a.rect(x, 70, 180, 122, width=1.8, radius=4)
-        a.text(x + 90, 102, title, size=15)
-        a.text(x + 90, 130, l1, size=9, opacity=.6)
-        a.text(x + 90, 151, l2, size=9, opacity=.55)
-        a.line(x + 18, 164, x + 162, 164, width=.8, opacity=.25)
-        a.text(x + 90, 184, tail, size=8, opacity=.45)
-        a.line(x + 90, 192, x + 90, 220, width=1.3)
-    a.line(145, 220, 575, 220, width=1.3)
-    a.arrow(360, 220, 360, 246, width=1.5, head=5)
-    a.rect(300, 252, 120, 30, width=1.6, radius=3)
-    a.text(360, 272, "发板", size=12)
+        x = 35 + i * 230
+        cx = x + 95
+        a.rect(x, 48, 190, 178, width=1.8, radius=4)
+        if i == 0:
+            # Board geometry plus a violation marker and a resolved check.
+            a.rect(cx - 27, 61, 54, 36, width=1.4, radius=3)
+            a.path(f"M{cx-18} 75h18v12h18", width=1.1, opacity=.7)
+            cross(a, cx - 10, 88, 5, 1.6)
+            check(a, cx + 12, 88, 5, 1.6)
+        elif i == 1:
+            # A schematic network: resistor, capacitor and checked nodes.
+            a.line(cx - 31, 80, cx - 19, 80, width=1.4)
+            a.path(f"M{cx-19} 80l5-7 6 14 6-14 6 14 5-7", width=1.4)
+            a.line(cx + 9, 80, cx + 18, 80, width=1.4)
+            a.line(cx + 18, 71, cx + 18, 89, width=1.4)
+            a.line(cx + 23, 71, cx + 23, 89, width=1.4)
+            a.line(cx + 23, 80, cx + 31, 80, width=1.4)
+            check(a, cx, 62, 5, 1.4)
+        else:
+            # Annular ring under caliper jaws: a physical process limit.
+            a.circle(cx - 7, 80, 18, width=1.4)
+            a.circle(cx - 7, 80, 7, width=1.2)
+            a.line(cx + 20, 61, cx + 20, 99, width=1.4)
+            a.line(cx + 10, 68, cx + 27, 68, width=1.2)
+            a.line(cx + 10, 92, cx + 27, 92, width=1.2)
+            a.line(cx + 20, 68, cx + 20, 92, width=.8, opacity=.5)
+        a.text(cx, 124, title, size=15)
+        a.text(cx, 148, l1, size=10, opacity=.75)
+        a.line(x + 18, 159, x + 172, 159, width=.8, opacity=.35)
+        a.text(cx, 177, "检查证据", size=9, opacity=.75)
+        a.text(cx, 196, l2, size=10, opacity=.78)
+        a.text(cx, 216, tail, size=9, opacity=.75)
+        a.line(cx, 226, cx, 242, width=1.3)
+    a.line(130, 242, 590, 242, width=1.3)
+    a.arrow(360, 242, 360, 258, width=1.5, head=5)
+    a.rect(300, 260, 120, 28, width=1.6, radius=3)
+    a.text(360, 279, "才可发板", size=12)
 
 
 # ---- chapter 10 --------------------------------------------------------
@@ -618,6 +726,47 @@ def ch10_pkg(a):
         a.text(398, 104 + i * 39, lab, size=11, anchor="start")
     a.text(360, 278, "先按本次板厂 / 组装厂清单核对；可选文件不是每单都要交付。", size=12,
            opacity=.55)
+
+
+def ch10_handoff(a):
+    a.text(360, 28, "从 fab.zip 到工厂验包台", size=15, opacity=.62)
+    a.text(150, 55, "你：导出制造包", size=13, opacity=.68)
+    a.rect(58, 72, 184, 112, width=2.0, radius=4)
+    a.rect(70, 84, 160, 80, width=1.0, opacity=.42, radius=2)
+    a.rect(92, 96, 116, 56, width=1.8, radius=3)
+    a.line(108, 124, 192, 124, width=1.0, opacity=.5)
+    a.line(150, 104, 150, 144, width=1.0, opacity=.5)
+    for x, y in ((104, 108), (196, 108), (104, 140), (196, 140)):
+        a.circle(x, y, 3, width=1.0)
+    a.path("M42 198 L258 198 L236 212 L64 212 Z", width=1.8)
+    a.text(150, 235, "同一版本 · 同一原点", size=11, opacity=.55)
+
+    a.path("M286 119 L326 119 L338 131 L380 131 L380 169 L286 169 Z", width=1.8)
+    a.text(333, 154, "fab.zip", size=11)
+    a.arrow(386, 144, 418, 144, width=2.0, head=7)
+
+    a.text(558, 55, "工厂：解压、叠加、抽查", size=13, opacity=.68)
+    for dx, dy in ((14, 10), (7, 5), (0, 0)):
+        a.rect(438 + dx, 80 + dy, 138, 92, width=1.0, opacity=.3, radius=3)
+    a.rect(438, 80, 138, 92, width=2.0, radius=4)
+    a.line(454, 126, 560, 126, width=1.0, opacity=.45)
+    a.line(507, 94, 507, 158, width=1.0, opacity=.45)
+    for x, y in ((460, 102), (554, 102), (460, 150), (554, 150)):
+        a.circle(x, y, 4, width=1.2)
+    a.circle(596, 164, 25, width=2.2)
+    a.line(576, 183, 556, 204, width=3.0)
+
+    a.circle(660, 91, 18, width=1.8)
+    a.path("M642 116 Q660 106 678 116 L692 246 L628 246 Z", width=1.8)
+    a.path("M643 132 Q620 139 607 158", width=1.8)
+    a.circle(605, 160, 3, width=1.0)
+    a.line(410, 278, 700, 278, width=1.8)
+    a.rect(430, 207, 126, 62, width=1.2, radius=2)
+    for i, lab in enumerate(("版本", "原点", "装配范围")):
+        yy = 222 + i * 18
+        a.path(f"M442 {yy}l4 4 7-8", width=1.3)
+        a.text(462, yy + 4, lab, size=10, anchor="start", opacity=.72)
+    a.text(555, 310, "文件能打开，不等于能一起生产", size=12, opacity=.55)
 
 
 def ch10_cli(a):
@@ -652,16 +801,69 @@ def ch11_order(a):
 
 
 def ch11_assembly(a):
-    steps = [("钢网", 60), ("印刷", 190), ("贴片", 320), ("回流", 450), ("检验", 580)]
-    for i, (lab, x) in enumerate(steps):
-        a.circle(x + 40, 120, 26, width=1.8)
-        a.text(x + 40, 126, str(i + 1), size=16)
-        a.text(x + 40, 172, lab, size=13, opacity=.65)
-        if i < 4:
-            a.arrow(x + 68, 120, x + 118, 120, width=1.8, head=6)
-    a.rect(54, 204, 612, 34, width=1.2, radius=2)
-    a.text(360, 227, "印刷 → 贴片 → 回流 → 检验：每一段都要有可追溯的批次与参数", size=11, opacity=.55)
-    a.text(360, 278, "手焊和回流不是两件事，而是同一套“热、锡、助焊剂”的不同尺度。", size=12, opacity=.55)
+    a.text(360, 24, "组装线：从钢网到检验", size=14, opacity=.7)
+    centers = (88, 232, 376, 520, 664)
+
+    def label(x, num, text):
+        a.circle(x - 34, 54, 9, width=1.4)
+        a.text(x - 34, 58, str(num), size=10)
+        a.text(x - 18, 59, text, size=12, anchor="start", opacity=.75)
+
+    def pcb(x):
+        a.rect(x - 34, 196, 68, 14, width=1.4, radius=2)
+
+    for x, num, text in zip(centers, range(1, 6), ("钢网", "印刷", "贴片", "回流", "检验")):
+        label(x, num, text)
+        pcb(x)
+
+    # Stencil frame, openings and squeegee.
+    x = centers[0]
+    a.rect(x - 42, 86, 84, 74, width=1.8, radius=2)
+    for dx in (-24, 0, 24):
+        a.rect(x + dx - 6, 106, 12, 10, width=1.0, opacity=.6)
+        a.rect(x + dx - 6, 136, 12, 10, width=1.0, opacity=.6)
+    a.line(x - 32, 148, x + 30, 110, width=2.2)
+    a.rect(x - 10, 150, 20, 8, width=1.4, radius=1)
+
+    # Paste print: blade, handle and fresh paste dots.
+    x = centers[1]
+    a.line(x - 34, 102, x + 30, 132, width=2.4)
+    a.rect(x - 8, 134, 16, 22, width=1.4, radius=2)
+    for dx in (-20, 0, 20):
+        a.dot(x + dx, 202, 1.8)
+
+    # Pick-and-place gantry, nozzle, component and feeder reel.
+    x = centers[2]
+    a.rect(x - 44, 86, 88, 16, width=1.8, radius=2)
+    a.line(x, 102, x, 148, width=1.6)
+    a.rect(x - 10, 148, 20, 12, width=1.4, radius=1)
+    a.rect(x - 8, 170, 16, 10, width=1.2, radius=1)
+    a.circle(x + 38, 122, 14, width=1.4)
+    a.circle(x + 38, 122, 4, width=1.0)
+    a.line(x + 24, 122, x + 12, 150, width=1.2)
+
+    # Reflow oven with heat waves and a through-conveyor.
+    x = centers[3]
+    a.rect(x - 48, 90, 96, 98, width=1.8, radius=3)
+    a.rect(x - 38, 106, 76, 66, width=1.0, opacity=.5)
+    for dx in (-22, 0, 22):
+        a.path(f"M{x+dx} 156q-8-10 0-20t0-20", width=1.2, opacity=.6)
+    a.line(x - 58, 198, x + 58, 198, width=2.0)
+
+    # Inspection camera, magnifier and acceptance mark.
+    x = centers[4]
+    a.rect(x - 30, 86, 60, 16, width=1.8, radius=2)
+    a.line(x, 102, x, 136, width=1.6)
+    a.circle(x, 148, 18, width=1.6)
+    a.line(x + 12, 160, x + 26, 174, width=2.0)
+    check(a, x, 202, 7, 1.8)
+
+    # Conveyor and process-record band.
+    a.rect(36, 210, 648, 18, width=1.6, radius=2)
+    a.arrow(40, 239, 680, 239, width=1.2, head=6)
+    a.rect(96, 250, 528, 26, width=1.2, radius=3, opacity=.7)
+    a.text(360, 268, "批次 · 钢网 · 锡膏 · 贴片程序 · 回流曲线 · 检验记录", size=10, opacity=.75)
+    a.text(360, 292, "手焊和回流不是两件事，而是同一套“热、锡、助焊剂”的不同尺度。", size=11, opacity=.7)
 
 
 def ch11_ibom(a):
@@ -726,73 +928,90 @@ def ch12_debug(a):
 
 
 def ch12_power(a):
-    a.text(360, 34, "上电后先测这三段，再插 ISP", size=14, opacity=.6)
+    a.text(360, 28, "上电后先测这三段，再插 ISP", size=14, opacity=.7)
 
-    # USB-C input
+    # Power chain. Numbered badges link each test point to the measurement rows.
     a.rect(28, 92, 74, 60, width=2.0, radius=4)
     a.text(65, 118, "USB-C", size=11)
-    a.text(65, 136, "VBUS/GND", size=10, opacity=.55)
-    a.line(102, 116, 160, 116, width=2.0)
+    a.text(65, 136, "VBUS/GND", size=10, opacity=.7)
+    a.line(102, 122, 166, 122, width=2.0)
+    a.circle(166, 122, 5, width=1.4)
+    a.line(166, 117, 166, 88, width=1.0, opacity=.5)
+    a.circle(166, 78, 9, width=1.4)
+    a.text(166, 82, "1", size=10)
+    a.text(166, 58, "VBUS", size=11, opacity=.75)
 
-    # VBUS test point
-    a.circle(166, 116, 5, width=1.4)
-    a.line(166, 111, 166, 98, width=1.0, opacity=.5)
-    a.text(166, 80, "VBUS", size=11, opacity=.7)
-    a.text(166, 94, "≈5 V", size=10, opacity=.5)
+    a.line(171, 122, 188, 122, width=1.8)
+    a.rect(188, 108, 58, 28, width=1.8, radius=2)
+    a.text(217, 127, "F1", size=12)
+    a.line(246, 122, 284, 122, width=2.0)
+    a.circle(284, 122, 5, width=1.4)
+    a.line(284, 117, 284, 88, width=1.0, opacity=.5)
+    a.circle(284, 78, 9, width=1.4)
+    a.text(284, 82, "2", size=10)
+    a.text(284, 58, "+5V", size=11, opacity=.75)
 
-    # fuse
-    a.rect(188, 102, 58, 28, width=1.8, radius=2)
-    a.text(217, 121, "F1", size=12)
-    a.line(171, 116, 188, 116, width=1.8)
-    a.line(246, 116, 278, 116, width=2.0)
+    a.line(289, 122, 326, 122, width=1.8)
+    a.rect(326, 90, 98, 64, width=2.0, radius=3)
+    a.text(375, 118, "U2", size=13)
+    a.text(375, 138, "LDO", size=10, opacity=.7)
+    a.line(424, 122, 464, 122, width=2.0)
+    a.circle(464, 122, 5, width=1.4)
+    a.line(464, 117, 464, 88, width=1.0, opacity=.5)
+    a.circle(464, 78, 9, width=1.4)
+    a.text(464, 82, "3", size=10)
+    a.text(464, 58, "+3V3", size=11, opacity=.75)
 
-    # +5V test point
-    a.circle(284, 116, 5, width=1.4)
-    a.line(284, 111, 284, 98, width=1.0, opacity=.5)
-    a.text(284, 80, "+5V", size=11, opacity=.7)
-    a.text(284, 94, "≈5 V", size=10, opacity=.5)
+    a.line(469, 122, 514, 122, width=1.8)
+    a.rect(514, 90, 156, 64, width=2.0, radius=3)
+    a.text(592, 118, "ATtiny85", size=12)
+    a.text(592, 138, "+ LED", size=10, opacity=.7)
 
-    # LDO
-    a.rect(326, 84, 98, 64, width=2.0, radius=3)
-    a.text(375, 112, "U2", size=13)
-    a.text(375, 132, "LDO", size=10, opacity=.5)
-    a.line(289, 116, 326, 116, width=1.8)
-    a.line(424, 116, 458, 116, width=2.0)
-
-    # +3V3 test point
-    a.circle(464, 116, 5, width=1.4)
-    a.line(464, 111, 464, 98, width=1.0, opacity=.5)
-    a.text(464, 80, "+3V3", size=11, opacity=.7)
-    a.text(464, 94, "3.3 V", size=10, opacity=.5)
-
-    # load
-    a.rect(514, 84, 156, 64, width=2.0, radius=3)
-    a.text(592, 112, "ATtiny85", size=12)
-    a.text(592, 132, "+ LED", size=10, opacity=.5)
-    a.line(469, 116, 514, 116, width=1.8)
-
-    # ground rail and symbol
+    # Ground rail and returns.
     a.line(52, 192, 650, 192, width=2.0)
-    for x, y0 in ((65, 152), (375, 148), (592, 148)):
+    for x, y0 in ((65, 152), (375, 154), (592, 154)):
         a.line(x, y0, x, 192, width=1.2, opacity=.7)
-    a.line(360, 192, 360, 204, width=2.0)
-    a.line(344, 204, 376, 204, width=1.6)
-    a.line(350, 210, 370, 210, width=1.4)
-    a.line(356, 216, 364, 216, width=1.2)
-    a.text(386, 214, "GND", size=10, anchor="start", opacity=.5)
+    a.line(375, 192, 375, 204, width=2.0)
+    a.line(359, 204, 391, 204, width=1.6)
+    a.line(365, 210, 385, 210, width=1.4)
+    a.line(371, 216, 379, 216, width=1.2)
+    a.text(401, 208, "GND", size=10, anchor="start", opacity=.7)
 
-    # three measurement cards
-    cards = (
-        (40, "VBUS → GND", "≈5 V", "无：查 USB-C / 线缆"),
-        (250, "F1 后 → GND", "≈5 V", "无：查 F1 / 焊点"),
-        (460, "+3V3 → GND", "3.3 V", "无：查 LDO / EN / 负载"),
+    # Hand-drawn meter: black lead returns to GND, red lead visits 1 → 2 → 3.
+    a.rect(24, 218, 190, 100, width=1.2, radius=3, opacity=.7)
+    a.text(119, 236, "万用表", size=12, opacity=.7)
+    a.rect(52, 244, 124, 44, width=1.8, radius=4)
+    a.rect(66, 252, 96, 16, width=1.0, radius=1, opacity=.6)
+    a.text(114, 265, "V", size=13)
+    a.text(154, 265, "DC", size=8, anchor="end", opacity=.7)
+    a.circle(146, 276, 7, width=1.2)
+    a.line(146, 276, 151, 270, width=1.2)
+    a.circle(78, 286, 2.5, width=1.2)
+    a.circle(108, 286, 2.5, width=1.2)
+    a.line(78, 290, 78, 300, width=1.4)
+    a.line(70, 300, 86, 300, width=1.2)
+    a.line(73, 305, 83, 305, width=1.0)
+    a.line(76, 310, 80, 310, width=.9)
+    a.text(96, 307, "黑笔 → GND", size=9.5, anchor="start", opacity=.7)
+    a.path("M108 290 L108 298 L220 298 L220 264", width=1.4, opacity=.7)
+    a.arrow(220, 264, 238, 264, width=1.4, head=5)
+    a.text(229, 254, "红笔", size=9.5, opacity=.7)
+
+    rows = (
+        ("1", "VBUS → GND", "≈5 V", "无：查 USB-C / 线缆"),
+        ("2", "F1 后 → GND", "≈5 V", "无：查 F1 / 焊点"),
+        ("3", "+3V3 → GND", "3.3 V", "无：查 LDO / EN / 负载"),
     )
-    for x, lab, val, hint in cards:
-        a.rect(x, 232, 192, 82, width=1.2, radius=3, opacity=.7)
-        a.text(x + 96, 252, lab, size=10, opacity=.55)
-        a.text(x + 96, 282, val, size=22, opacity=.85)
-        a.text(x + 96, 302, hint, size=10, opacity=.45)
-    a.text(360, 332, "黑笔固定 GND，红笔逐点；先断电再换档。", size=11, opacity=.5)
+    for i, (num, lab, val, hint) in enumerate(rows):
+        y = 218 + i * 34
+        a.rect(240, y, 452, 32, width=1.0, radius=2, opacity=.55)
+        a.circle(258, y + 16, 8, width=1.2)
+        a.text(258, y + 20, num, size=10)
+        a.text(278, y + 13, lab, size=11, anchor="start", opacity=.75)
+        a.text(452, y + 16, val, size=16, anchor="start", opacity=.85)
+        a.text(278, y + 29, hint, size=9.5, anchor="start", opacity=.7)
+
+    a.text(360, 332, "黑笔固定 GND，红笔逐点；先断电再换档。", size=11, opacity=.7)
 
 
 # ---- chapter 13 --------------------------------------------------------
@@ -997,6 +1216,7 @@ figs = {
     "kicad-ch09-dfm": (720, 280, ch09_dfm),
     "kicad-ch09-three-gates": (720, 300, ch09_three_gates),
     "kicad-ch10-fab-package": (720, 300, ch10_pkg),
+    "kicad-ch10-handoff": (720, 330, ch10_handoff),
     "kicad-ch10-cli": (720, 300, ch10_cli),
     "kicad-ch11-order": (720, 300, ch11_order),
     "kicad-ch11-assembly": (720, 300, ch11_assembly),

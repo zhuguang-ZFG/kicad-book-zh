@@ -13,6 +13,183 @@
 | Round 6 | 9/10 | Accept / ALLOW | Fresh technical/reproducibility audit of the 211-page artifact: all CLI flags, DRC semantics, menu paths and 19 Appendix A.7 screenshots verified against KiCad 10.0.8; 0 MAJOR, 1 MINOR (Ch7 omitted the 0.20 mm Default netclass from its 86–138 Ω claim), fixed with an explicit ~146 Ω statement and a new SI mutation; A-19 caption tightened |
 | Round 7 | 9 → 6 → 9 | Accept / ALLOW → BLOCK → Accept / ALLOW | Raster audit of all 211 pages of the Round 6 PDF; fixed the lone Ch6 bridge page, the lone appendix-B caveat page, B.2 filename splits and the empty bordered row fragment; initial review 9/10 with 2 MINOR, both fixed; recheck found a new MAJOR (removing `<wbr>` from ~250 inline code tokens created justified-prose rivers on five pages), fixed by restoring soft breaks while keeping B.2 filenames nowrap; river gate added; independent follow-up on the final artifact accepted the fix with 0 MAJOR / 0 MINOR; a CI-only Ch8 orphan was then fixed and the PR rerun passed |
 
+## Round 8 — Chapter 12 First-Power-Up Companion
+
+- **Scope**: added `docs/interactive/ch12-first-power-up.html` as a standalone out-of-book exercise, linked from `README.md` and `docs/README.md`. No manuscript chapter, SVG, manifest, build pipeline, version or release artifact changed. The PDF remains the existing 210-page / 228-bookmark development artifact; no rebuild was run because no build input changed.
+- **Teaching contract**: the five steps are `查短路 → 设限流 → 测 VBUS → 测 +5V → 测 +3V3`, matching Chapter 12's first-power-up sequence. The page stops before no-load current, RESET and ISP and says so.
+- **Single model**: `simModel({scenario, limit, step})` produces the meter mode, reading, rail values, node/wire state and expected judgement. `window.__powerup` exposes the same model, a state snapshot and `selfCheck()`; the UI has no second source of truth.
+- **Ch12 thresholds**: the model now uses §12.7's record-table windows: VBUS and +5V `4.75–5.25 V`, +3V3 `3.14–3.47 V`. A wrong prediction reveals the DMM reading and test point but leaves the judgement retryable; the VBUS probe text no longer implies that a power-only cable is a fault.
+- **Scenarios and limits**: normal, USB-C missing, F1 open, U2 LDO no output and +3V3 short; 50/100/500 mA choices. 50 and 100 mA pass; 500 mA is rejected with “不要上电”.
+- **Failure path**: a failed judgement records the fault and locks later steps; a wrong prediction may be retried after the reading is revealed. The page tells the reader to power down and choose another board scenario.
+- **Offline and safety**: one HTML file with no external scripts, fonts or CDN, and no Visualize runner or voice model. The only `https://` entry is a click-only attribution link. The safety card states that this is a decision exercise, not a meter or hardware simulation.
+- **Current-limit wording**: the page now says limiting reduces fault current and buys time to power down; it does not guarantee a reverse-polarity board survives, so pre-power polarity inspection remains mandatory.
+- **Verification**: `node --check` passed on the extracted 23,689-byte script. In a real Chromium tab there were no console errors, page errors, failed requests or non-`file:` requests. The normal flow reached `5 / 5`; all five fault cases stopped at the expected step and disabled later steps; keyboard `1` / `Enter` / `→` worked; light, dark and 390 CSS px screenshots had no horizontal overflow or clipped text. `window.__powerup.selfCheck()` returned 21/21, including the six lower/upper threshold bounds.
+- **Repository gates**: `tools/test_readme_links.py` → `README link regression: OK`; `tools/check_book.py` → `CONTENT CHECK OK`; `tools/test_book_metadata.py -q` → `book metadata regression: OK`.
+- **task_verify**: `unverified` — `project-or-git-baseline-unavailable`, `checks: []`; the repository gates and browser evidence above are the executed checks.
+
+## Preface — Learning-Path Figure Alignment
+
+- **Evidence**: Figure 0-1 sat in “一个项目，一条主线” and said “卡片内容与上面的阶段表对应”, but the four-stage table was forty lines later in “怎么读”. The page order contradicted the caption.
+- **Change**: moved the `kicad-learning-path` figure below the four-stage table, named `图 0-1` in the lead-in, and changed the caption to point at the table above. No wording, number, figure, or section was removed.
+- **Verification**: rebuilt PDF is 210 pages / 228 bookmarks; the table and figure now share p9. The p8/p9 120-dpi renders show no collision, clipped text, or stranded figure. `test_claims`, `check_book`, `test_book_metadata`, `test_readme_links`, `test_pdf_layout`, and `test_pdf_cleanup` all pass.
+- **Regression**: `preface_ladder_order_problems()` now rejects a learning-path figure placed before its four-stage table. The old order returns an error; the current source returns none.
+- **task_verify**: `unverified` — `project-or-git-baseline-unavailable`, `checks: []`; the gates above are the executed checks.
+- **Boundary**: no chapter text, SVG, manifest, version, or release artifact changed; generated PDF remains local and uncommitted.
+
+## Chapter 12 — First-Article Record Table
+
+- **Evidence**: §12.7 required recording every board and the exercise asked for a “首次上电记录表”, but the section only had a dense reproducibility blockquote. §12.3 step 6 also compared the first article against a baseline that did not exist yet.
+- **Change**: added a seven-row record table for `VBUS`/`+5V`/`+3V3`, no-load current, `RESET`, ISP signature/fuses, and LED/PB3; moved repeatability and button limits into the blockquote; made the first article set the baseline and later boards use ±30%.
+- **Verification**: rebuilt PDF is 210 pages / 228 bookmarks; the table is intact on p129, and p128/p129 120-dpi renders show no split, empty band, collision, or clipping. `test_claims`, `check_book`, `test_book_metadata`, `test_readme_links`, `test_pdf_layout`, and `test_pdf_cleanup` pass.
+- **task_verify**: `unverified` — `project-or-git-baseline-unavailable`, `checks: []`; the gates above are the executed checks.
+- **Boundary**: no chapter commands, measured limits, figures, manifest, version, or release artifact changed; generated PDF remains local and uncommitted.
+
+## Preface — Learning-Path Stage Names
+
+- **Evidence**: `learning_path()` still labelled the four cards 画图 / 设计 / 制造 / 系统, while the adjacent table used 入门 / 独立设计 / 制造验证 / 工程化. The caption claimed the cards matched the table.
+- **Change**: updated the generator labels to the table's stage names, adjusted the label position and size for the four-character names, regenerated the SVG, and narrowed the caption to “阶段及主要交付物” with the table as the acceptance authority.
+- **Verification**: all 41 figures were regenerated; only `kicad-learning-path.svg` changed among the SVGs (6,887 bytes). The rebuilt PDF is 210 pages / 228 bookmarks; the p9 150-dpi render shows all four labels fitting without collision or clipping. `test_claims`, `check_book`, `test_book_metadata`, `test_readme_links`, `test_pdf_layout`, and `test_pdf_cleanup` pass.
+- **task_verify**: `unverified` — `project-or-git-baseline-unavailable`, `checks: []`; the gates above are the executed checks.
+- **Boundary**: no chapter text, commands, measured limits, manifest, version, or release artifact changed; generated PDF remains local and uncommitted.
+
+## Chapter 12 — First-Power Injection Path
+
+- **Evidence**: §12.3 step 3 set 5 V / 50–100 mA but did not say where to inject it; §11 already required starting at 0 V. The board has `VBUS`/`GND` test points, but the first-power section did not warn against charging via USB-C while feeding `VBUS` externally.
+- **Change**: added “限流电源怎么接”: via `VBUS`/`GND` test points or a USB-C breakout, 0 V → 5 V ramp; ordinary USB-C chargers cannot set 50–100 mA; never connect USB-C and external 5 V simultaneously; add a `VBUS` test point rather than probing the connector pins.
+- **Verification**: rebuilt PDF is 210 pages / 228 bookmarks; the paragraph is on p121 above Figure 12-3; p120/p121 renders show no collision or clipping. `test_claims`, `check_book`, `test_book_metadata`, `test_readme_links`, `test_pdf_layout`, and `test_pdf_cleanup` pass.
+- **task_verify**: `unverified` — `project-or-git-baseline-unavailable`, `checks: []`; the gates above are the executed checks.
+- **Boundary**: no command, measured limit, figure, manifest, version, or release artifact changed; generated PDF remains local and uncommitted.
+
+## Chapter 12 — Injection Steps
+
+- **Evidence**: the merged §12.3 note allowed a USB-C breakout, then required adding a `VBUS` test point when none existed. It was also a single dense paragraph on the page.
+- **Change**: converted the note into three scan lines. A breakout is now an explicit safe access point; the 0 V → 5 V ramp, ordinary-charger limit, and single-5 V-source warning remain.
+- **Verification**: rebuilt PDF is 210 pages / 228 bookmarks; p121 150-dpi render shows the three bullets and Figure 12-3 with no collision, clipping, or overflow. `test_claims`, `check_book`, `test_book_metadata`, `test_readme_links`, `test_pdf_layout`, and `test_pdf_cleanup` pass.
+- **task_verify**: `unverified` — `project-or-git-baseline-unavailable`, `checks: []`; the gates above are the executed checks.
+- **Boundary**: no command, measured limit, figure, manifest, version, or release artifact changed; generated PDF remains local and uncommitted.
+
+## Chapter 15 — Closing Checklist
+
+- **Evidence**: the old “全书收束” used a generic “完整路线 → 最后三句话 → 地基 / 兜住下限 / 板子会旧” frame. The first replacement table also split 3 + 1 rows across pp166–167, leaving a repeated header and a one-row tail.
+- **Change**: replaced the triad with a four-row delivery checklist for 电路 / PCB / 制造包 / 流程, and added a print-only page break so the heading, table, and final sentence stay together.
+- **Correction**: separated origin alignment (Gerber/drill/POS) from BOM checks (identifiers/quantity against PCB), and narrowed “符号都有封装” to “上板符号都有封装”.
+- **Verification**: rebuilt PDF is 210 pages / 228 bookmarks; p166 ends after the acceptance list, p167 carries the complete four-row table and final sentence. The 120-dpi p166/p167 renders show no split table, repeated header, collision, or clipping. `test_claims`, `check_book`, `test_book_metadata`, `test_readme_links`, `test_pdf_layout`, and `test_pdf_cleanup` pass.
+- **task_verify**: `unverified` — `project-or-git-baseline-unavailable`, `checks: []`; the gates above are the executed checks.
+- **Boundary**: no command, measured limit, figure, manifest, version, or release artifact changed; generated PDF remains local and uncommitted.
+
+## Preface — Concrete Project Opening
+
+- **Evidence**: the opening used broad promotional framing (“这本书想补上的就是这一段”, “完整的教学项目”, “它不大，却包含了真实产品会遇到的主要环节”) instead of showing what the reader will actually check.
+- **Change**: replaced it with the concrete sequence in this book: pin/pad audit, manufacturing-file overlay, first-article power measurement, then the breathing-light board from schematic through assembly and firmware acceptance. Removed the unsupported generalization about what online tutorials do.
+- **Verification**: the revised preface remains on pp7–8; 210 pages / 228 bookmarks. 120-dpi p7/p8 renders show normal paragraph flow with no collision or clipping. `test_claims`, `check_book`, `test_book_metadata`, `test_readme_links`, `test_pdf_layout`, and `test_pdf_cleanup` pass.
+- **task_verify**: `unverified` — `project-or-git-baseline-unavailable`, `checks: []`; the gates above are the executed checks.
+- **Boundary**: project scope, components, assembly method, firmware levels, and acceptance conditions are preserved; no figure, manifest, version, or release artifact changed.
+
+## Vividness Pilot — Chapter 10
+
+- Scope: Chapter 10 opening only. Added a concrete factory-acceptance scene and a hand-drawn “验包台” illustration; kept all commands, technical claims, warnings and section order. Existing Chapter 10 figures were renumbered sequentially to 10-1…10-5.
+- Visual contract: the new SVG uses `currentColor`, contains no script/style/id/href/url, and stays below the 24 KB inline limit. README asset counts now report 66 SVGs / 41 teaching illustrations.
+- Rebuilt artifact: local PDF remains 210 pages / 25 bookmarks; the scene is on p97 and the new Figure 10-2 on p98; the builder reports 79 plates. Baseline and rebuilt PDFs were compared on the same reading path.
+- Verification: `test_claims`, `test_book_metadata`, `test_readme_links`, `check_book`, builder `--check`, and `test_pdf_layout` pass. `task_verify run` remains unverified (`project-or-git-baseline-unavailable`, `checks=[]`).
+- Boundary: this is a writing/illustration pilot, not a KiCad GUI or factory-line execution test; the illustration is explicitly labeled as a process schematic.
+- Causality correction: the scene now says same-origin Gerber and drill keep holes aligned with pads; only the POS exported with a new origin displaces component placement centers. Rebuilt p97 contains the corrected wording and no longer contains the old “安装孔整体偏离了焊盘” sentence.
+
+## PDF Navigation — Section Bookmarks
+
+- Evidence: the 210-page baseline had 25 bookmarks for 203 article H2 headings. Readers could jump to a chapter but not directly to sections such as “3.6 ERC 的处理循环”.
+- Change: `render_unit()` heading IDs now feed `app.assemble_book()` and `PrintManifest.outline`; H2 sections become bookmarks, H3/H4 stay out of the sidebar, and collected editions may nest them at level 4. Unlinked section destinations resolve from their 15.36 pt printed heading blocks. Running heads retain the existing chapter-level labels.
+- Verification: old-red/new-green bookmark regression passes (25 → 228; all 203 section labels verified on their heading pages). All 210 rendered pages are pixel-identical to the baseline at 72 dpi. In the actual PDF viewer, expanding Chapter 3 exposes its sections and clicking 3.6 opens p36. `test_claims`, `test_book_metadata`, `test_pdf_cleanup`, `check_book`, `test_pdf_layout`, builder `--check`, and `git diff --check` pass.
+- Review hardening: heading-text recovery now receives the explicit H2 `section_ids` set. A probe that removes `kicad-front` leaves it missing while all 203 H2 sections still resolve; an end-to-end `build_pdf()` fixture with a missing non-section anchor raises `no destination found`. The previous fallback silently repaired the removed front anchor.
+- Native-outline experiment: installed Chromium 158 reports `CSS.supports("bookmark-level", "1") == false`, and `page.pdf(outline=True)` produces an empty outline on a minimal H1/H2 fixture. The text-position fallback remains necessary, but is no longer allowed to mask missing chapter/part/appendix destinations.
+- Boundary: no manuscript text, figure, command, warning, page geometry, version or release artifact changed; generated PDF/HTML remain local and uncommitted.
+
+## Illustration Clarity — Chapter 8 Copper Pour
+
+- Evidence: `kicad-ch08-pour` was the largest teaching SVG but had only two text labels; the dashed zone, 80 stitching-via circles and thermal-relief symbol had no in-figure key.
+- Change: added the title “GND 铺铜与缝合过孔” and a three-item symbol key for the copper boundary, stitching vias and thermal pad. Board geometry, via array, MCU, thermal spokes, caption, figure number and 720×300 viewBox are unchanged.
+- Budget: the first 20,100-byte build exceeded the renderer’s 20,000-byte inline-plate limit. Shortening the title/key labels and simplifying the legend’s thermal sample reduced the deterministic output to 19,926 bytes; the full PDF build now passes.
+- Verification: regenerating twice is byte-identical; only `kicad-ch08-pour.svg` changes. The rebuilt PDF remains 210 pages / 228 bookmarks, and a 72-dpi whole-book comparison isolates the sole render change to p80. `test_claims`, `test_book_metadata`, `check_book`, `test_pdf_layout`, builder `--check`, and `git diff --check` pass.
+- Boundary: no manuscript text, technical value, command, warning, section order, version or release artifact changed; generated PDF/HTML remain local and uncommitted.
+
+## Illustration Action — Chapter 12 Power Measurement
+
+- Evidence: Figure 12-3 showed the power chain and three result cards, but the caption’s physical action—black probe fixed at GND, red probe visiting three test points—existed only in prose.
+- Change: redrew `ch12_power` with a hand-drawn multimeter, black return lead, red probe path and numbered 1→2→3 test badges linked to three measurement rows. The USB-C → F1 → LDO → ATtiny85 topology, GND returns, voltage values, failure hints, caption, figure number and 720×340 viewBox are preserved.
+- Verification: the deterministic SVG is 15,345 bytes, below the 20 KB inline-plate limit; regenerating twice is byte-identical and only `kicad-ch12-power.svg` changes. The rebuilt PDF remains 210 pages / 228 bookmarks, and a 72-dpi whole-book comparison isolates the sole render change to p121. `test_claims`, `test_book_metadata`, `check_book`, `test_pdf_layout`, builder `--check`, and `git diff --check` pass.
+- Contrast: every text node uses opacity ≥ .70. Measured worst-case ratios across the frame gradient are 5.51:1 on print paper, 5.37:1 on the light sheet and 6.88:1 in dark mode, all above the 4.5:1 delivery gate.
+- Boundary: no manuscript text, technical value, command, warning, section order, version or release artifact changed; generated PDF/HTML remain local and uncommitted.
+
+## Illustration Scene — Chapter 11 Assembly Line
+
+- Evidence: Figure 11-2 used five numbered circles and arrows; the stencil, print, placement, reflow and inspection stations had no visual identity, leaving most of the plate empty.
+- Change: redrew `ch11_assembly` as a five-station hand-drawn line with a stencil/squeegee, paste blade and dots, pick-and-place gantry and reel, reflow oven, inspection camera, conveyor and process-record band. Station order, caption, figure number, technical terms and 720×300 viewBox are preserved.
+- Budget and contrast: the first detailed version reached 22,994 bytes and exceeded the 20 KB inline-plate limit. Removing repeated conveyor rollers and per-board pads reduced the deterministic SVG to 15,312 bytes without removing any station. Every text node uses opacity ≥ .70; measured worst-case ratios are 5.51:1 on print paper, 5.37:1 on the light sheet and 6.88:1 in dark mode.
+- Verification: regenerating twice is byte-identical and only `kicad-ch11-assembly.svg` changes. The rebuilt PDF remains 210 pages / 228 bookmarks, and a 72-dpi whole-book comparison isolates the sole render change to p111. `test_claims`, `test_book_metadata`, `check_book`, `test_pdf_layout`, builder `--check`, and `git diff --check` pass.
+- Boundary: no manuscript text, process parameter, command, warning, section order, version or release artifact changed; generated PDF/HTML remain local and uncommitted.
+
+## Illustration Mental Model — Chapter 1 Data Flow
+
+- Evidence: Figure 1-1 explained the design-data relationships with four text boxes and crossing arrows; the earliest mental-model page did not use its vertical space or show the source documents as recognizable objects.
+- Change: redrew `ch01_flow` as a two-level hand-drawn scene: schematic and PCB synchronize across the top; BOM and manufacturing data sit directly under their source documents; symbol and footprint libraries feed both design documents from the sides. The sync/export/generate relationships, Gerber/Drill/POS and Ref/Value/MPN terms, caption, figure number and 720×340 viewBox are preserved.
+- Verification: the deterministic SVG is 13,244 bytes, below the 20 KB inline-plate limit; regenerating twice is byte-identical and only `kicad-ch01-flow.svg` changes. Every text node uses opacity ≥ .70; measured worst-case ratios are 5.51:1 on print paper, 5.37:1 on the light sheet and 6.88:1 in dark mode. The rebuilt PDF remains 210 pages / 228 bookmarks, and a 72-dpi whole-book comparison isolates the sole render change to p15. `test_claims`, `test_book_metadata`, `check_book`, `test_pdf_layout`, builder `--check`, and `git diff --check` pass.
+- Review hardening: the first p15 render exposed three geometry collisions—footprint library over the folder, schematic chip over the sheet edge, and PCB traces over the caption. The folder now ends at x600, the chip stays inside the sheet, and the lower trace was raised. A print-specific follow-up also removed the second BOM rule, which crossed the enlarged `Ref · Value · MPN` glyph box; the rebuilt p15 was visually and geometrically rechecked before delivery.
+- Boundary: no manuscript text, technical relationship, command, warning, section order, version or release artifact changed; generated PDF/HTML remain local and uncommitted.
+
+## Illustration Evidence — Chapter 9 Release Gates
+
+- Evidence: Figure 9-4 used three undifferentiated boxes; its secondary labels had opacity as low as .45, and the drawing did not show what evidence each independent gate requires.
+- Change: redrew `ch09_three_gates` as three evidence cards with distinct hand-drawn symbols: DRC board markers, an electrical network, and an annular ring under caliper jaws. The DRC/电气确认/工厂能力 titles, scope terms, `0 通过 / 5 违规`, schematic/component review, DFM/factory confirmation, caption, figure number and 720×300 viewBox are preserved; the boundary labels now state what each gate does and does not cover.
+- Contrast and budget: every text node uses opacity ≥ .75; measured worst-case ratios are 6.47:1 on print paper, 6.29:1 on the light sheet and 7.67:1 in dark mode. The deterministic SVG is 7,930 bytes, below the 20 KB inline-plate limit.
+- Verification: regenerating twice is byte-identical and only `kicad-ch09-three-gates.svg` changes. The rebuilt PDF remains 210 pages / 228 bookmarks; a 72-dpi comparison against a clean `origin/main` build isolates the sole render change to p93. Printed figure text has no bounding-box collisions. `test_claims`, `test_book_metadata`, `check_book`, `test_pdf_layout`, builder `--check`, and `git diff --check` pass.
+- Boundary: no manuscript text, technical value, command, warning, section order, version or release artifact changed; generated PDF/HTML remain local and uncommitted.
+
+## Illustration Audit — Chapter 4 Footprint Check
+
+- Evidence: Figure 4-2 had 24 text nodes with minimum opacity .35; top view, side view and the four checks competed in three undifferentiated columns. The reference book's Figure 5.12 uses direct leaders from labels to package/PCB geometry, and the official KiCad SOIC-8 footprint confirms the `3.9 × 4.9 mm` body, `P1.27 mm` pitch and pin geometry.
+- Change: redrew `ch04_audit` as two evidence panels—direction/numbering and dimensions/boundary—with direct callouts for pin 1, body, lead, pad, PCB and courtyard, plus four bottom check cards. The upper-right pin-1 orientation, 1→8 sequence, SOIC-8, dimensions, courtyard meaning, caption, figure number and 720×310 viewBox are preserved.
+- Budget and contrast: the deterministic SVG is 19,286 bytes with 36 text nodes at opacity ≥ .78. Measured worst-case ratios are 7.13:1 on print paper, 6.91:1 on the light sheet and 8.19:1 in dark mode.
+- Verification: regenerating twice is byte-identical and only the target SVG changes. The rebuilt PDF remains 210 pages / 228 bookmarks; a 72-dpi whole-book comparison isolates the sole render change to p42. Printed figure text has no bounding-box collisions. `test_claims`, `test_book_metadata`, `check_book`, `test_pdf_layout`, builder `--check`, and `git diff --check` pass. `task_verify run` remains unverified (`project-or-git-baseline-unavailable`, `checks=[]`).
+- Boundary: no manuscript text, technical value, command, warning, section order, test, global style, version or release artifact changed; generated PDF/HTML remain local and uncommitted.
+
+## Cover Art — Teaching Board
+
+- Evidence: the cover's central PCB showed a generic MCU/sensor/antenna board even though the book's baseline is a power-only USB-C teaching board; its six labels used opacity .50–.55. The reference book's cover relies on one strong technical object, while the open-source `tomasr8/attiny85-dev-board` render provides a useful connector/regulator/MCU/LED/header placement reference.
+- Change: redrew `cover()` as an exploded-edge hand-drawn PCB with USB-C, F1/TVS, LDO, ATtiny85, LED/R1, button, ISP header, test points and stitching vias. The sensor and antenna are removed. `make_plates.py` now writes to the repository-relative illustration directory. Cover title, subtitle, author, version, seal, frame, layout and 720×380 viewBox are unchanged.
+- Budget and contrast: the deterministic SVG is 19,313 bytes with 10 text nodes at opacity ≥ .88. Measured worst-case ratios are 5.46:1 on print paper, 5.18:1 on the light sheet and 6.65:1 in dark mode.
+- Verification: regenerating twice is byte-identical and only `cover-kicad.svg` changes. The rebuilt PDF remains 210 pages / 228 bookmarks; a 72-dpi whole-book comparison isolates the sole render change to p1. Cover-art text has no bounding-box collisions. `test_claims`, `test_book_metadata`, `check_book`, `test_pdf_layout`, builder `--check`, and `git diff --check` pass. `task_verify run` remains unverified (`project-or-git-baseline-unavailable`, `checks=[]`).
+- Boundary: no manuscript text, test, global style, title, subtitle, author, version or release artifact changed; generated PDF/HTML remain local and uncommitted.
+
+## De-AI Pass — Chapter Bookends
+
+- Evidence: all 15 chapters opened with the same polished two-sentence “开门一句话”, and 14 chapter transitions used future-promise narration such as “你会第一次”. A keyword-only pass was rejected because most remaining “不是” occurrences are technical negations. The ARIS repository's contribution guide and workflow notes favor focused changes, concrete actions and verifiable outcomes over ornamental claims.
+- Change: rewrote 15 chapter hooks and 14 next-chapter transitions across the entry, design, manufacturing and advanced parts. The new text names the reader's next action and the check that follows; chapter order, acceptance criteria, commands, numbers, network names, warnings and technical distinctions are preserved.
+- Scope audit: exactly 29 source lines change. Line-safe code-token comparison finds no lost inline code; numeric-token comparison finds no lost number; total chapter-source length is unchanged at 125,337 characters. No test, global style, manifest, illustration, version or release artifact changes.
+- Verification: the rebuilt PDF remains 210 pages / 228 bookmarks. Thirty-one pages change at 72 dpi because the bookends reflow; representative pages from all four parts show normal chapter openings and closings, and `test_pdf_layout` reports no orphan, overflow or filename regression. `test_claims`, `test_book_metadata`, `check_book`, builder `--check`, and `git diff --check` pass. `task_verify run` remains unverified (`project-or-git-baseline-unavailable`, `checks=[]`).
+- Boundary: generated PDF/HTML remain local and uncommitted; the published version remains v0.1.4.
+
+## Learning Path — Four-Stage Capability Ladder
+
+- Evidence: the preface carried a four-stage deliverable table, a three-level ability table and a four-stage illustration. The table called the final stage “精通” and included simulation, while the illustration called it “工程化” and the baseline table listed simulation as optional.
+- Change: removed the duplicate deliverable table and replaced the ability table with one four-stage ladder: 入门、独立设计、制造验证、工程化. Each row names the chapter range, deliverable and gate evidence. The closing sentence states that library maintenance and automated ERC/DRC/export define the final stage; simulation is used when a specific boundary needs verification.
+- Verification: the rebuilt PDF remains 210 pages / 228 bookmarks. A 72-dpi comparison isolates changes to pp8–10; the four-row table fits without split rows or overflow, and the following front-matter sections reflow normally. `test_claims`, `test_book_metadata`, `check_book`, `test_pdf_layout`, builder `--check`, and `git diff --check` pass. `task_verify run` remains unverified (`project-or-git-baseline-unavailable`, `checks=[]`).
+- Boundary: no chapter text, acceptance criterion, test, global style, manifest, illustration, version or release artifact changed; generated PDF/HTML remain local and uncommitted.
+
+
+## Prose De-AI Passes (after Round 7)
+
+### First Pass
+
+- Scope: 12 chapter sources, 28 sentence-level edits. Technical claims, numbers, commands, figures, section order and page structure are unchanged.
+- Removed the repeated `不是 X，而是 Y` rhetorical frame (25 occurrences to 0), plus one `真正的` and one `一套完整`; the remaining text states the claim and its condition directly.
+- Verification after the edit: content checks OK; local PDF 210 pages, 25 bookmarks, 0 blank pages; `test_pdf_layout.py` OK; builder `--check` OK.
+
+### Second Pass (full book)
+
+- Scope: preface, chapters 1–15 and appendix B; 17 source files, 85 changed lines. Section numbering and page structure are unchanged.
+- Removed the remaining contrast frames and emphatic modifiers (`不是 X，而是 Y`, `不是 X，是 Y`, `真正的`, `一套完整`), renamed headings that used those frames, and replaced stage, reservoir and contract metaphors with direct technical statements.
+- Kept negations that distinguish real failure modes, including plain-text versus binary project files, optional 3D models, two-layer boards without impedance control, and DRC exclusions that do not repair geometry.
+- Verification after the edit: pattern scan 0; content checks OK; local PDF 210 pages, 25 bookmarks, 0 blank pages; `test_pdf_layout.py` OK; builder `--check` OK.
+
 ## Round 7 Cross-Checks (before review)
 
 - **Scope**: print layout only. The Round 6 artifact was rasterized into fourteen 4×4 contact sheets and every page was inspected; suspect pages were re-rendered at 110–140 dpi. No new technical, electrical or sourcing claims were added.
