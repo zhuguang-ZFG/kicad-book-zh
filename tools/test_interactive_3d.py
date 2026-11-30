@@ -200,6 +200,56 @@ def test_3d_demo_blocks_power_on_shorted_rail(html: Path = DEFAULT_HTML) -> None
             browser.close()
 
 
+def test_3d_view_supports_keyboard_orbit_and_zoom(html: Path = DEFAULT_HTML) -> None:
+    with sync_playwright() as playwright:
+        browser = launch(playwright)
+        try:
+            page, errors = open_page(browser, html)
+            require_api(page)
+            page.wait_for_selector('[data-status-state="ready"]', timeout=30000)
+
+            canvas = page.locator("#board3d")
+            assert canvas.get_attribute("role") == "application"
+            assert canvas.get_attribute("tabindex") == "0"
+            assert canvas.get_attribute("aria-describedby") == "viewHint"
+            hint = page.locator("#viewHint").inner_text()
+            assert "方向键" in hint and "0" in hint, hint
+
+            canvas.scroll_into_view_if_needed()
+            canvas.focus()
+            assert page.evaluate("document.activeElement.id") == "board3d"
+
+            start = snapshot(page)["view"]
+            page.keyboard.press("ArrowRight")
+            turned = snapshot(page)["view"]
+            assert turned["theta"] != start["theta"], (start, turned)
+
+            page.keyboard.press("ArrowUp")
+            tilted = snapshot(page)["view"]
+            assert tilted["phi"] < turned["phi"], (turned, tilted)
+            assert 0.16 <= tilted["phi"] <= 1.42, tilted
+
+            scroll_before = page.evaluate("window.scrollY")
+            page.keyboard.press("ArrowDown")
+            assert page.evaluate("window.scrollY") == scroll_before, "arrow key scrolled the page"
+
+            radius_before = snapshot(page)["view"]["radius"]
+            page.keyboard.press("Shift+=")
+            radius_after = snapshot(page)["view"]["radius"]
+            assert radius_after < radius_before, (radius_before, radius_after)
+
+            page.keyboard.press("0")
+            reset = snapshot(page)["view"]
+            assert abs(reset["radius"] - start["radius"]) < 0.01, (start, reset)
+            assert abs(reset["theta"] - 0.62) < 0.001, reset
+            assert abs(reset["phi"] - 0.98) < 0.001, reset
+
+            assert_no_overflow(page)
+            assert not errors, errors
+        finally:
+            browser.close()
+
+
 def test_3d_demo_offers_offline_fallback_when_three_fails(html: Path = DEFAULT_HTML) -> None:
     with sync_playwright() as playwright:
         browser = launch(playwright)
@@ -216,6 +266,7 @@ def test_3d_demo_offers_offline_fallback_when_three_fails(html: Path = DEFAULT_H
             check = page.evaluate("window.__powerup3d.selfCheck()")
             assert check["ok"] is False, check
             assert check["reason"] == "three-load-failed", check
+            assert page.locator("#board3d").get_attribute("tabindex") == "-1"
 
             assert_no_overflow(page)
             assert not errors, errors
@@ -227,5 +278,6 @@ if __name__ == "__main__":
     target = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else DEFAULT_HTML
     test_3d_demo_measures_rails_in_power_up_order(target)
     test_3d_demo_blocks_power_on_shorted_rail(target)
+    test_3d_view_supports_keyboard_orbit_and_zoom(target)
     test_3d_demo_offers_offline_fallback_when_three_fails(target)
     print(f"PASS 3D demo regression: {target}")
