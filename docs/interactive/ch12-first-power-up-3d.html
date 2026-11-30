@@ -129,6 +129,11 @@
 
   #board3d:active { cursor: grabbing; }
 
+  #board3d:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: -4px;
+  }
+
   .labels {
     position: absolute;
     inset: 0;
@@ -365,7 +370,7 @@
   <section class="panel" aria-labelledby="sceneTitle">
     <h2 id="sceneTitle" class="visually-hidden">三维板卡示意</h2>
     <div class="stage" id="stage">
-      <canvas id="board3d" role="img" aria-label="ATtiny85 最小系统板结构示意：USB-C、保险丝、稳压器、单片机、LED 与三个测试点。拖动旋转，滚轮缩放。"></canvas>
+      <canvas id="board3d" role="application" tabindex="-1" aria-describedby="viewHint" aria-label="ATtiny85 最小系统板结构示意：USB-C、保险丝、稳压器、单片机、LED 与三个测试点。"></canvas>
       <div class="labels" id="labels" aria-hidden="true">
         <span class="label" data-label="usb">USB-C J1</span>
         <span class="label" data-label="fuse">F1 保险丝</span>
@@ -389,6 +394,7 @@
       <button id="toggleRotate" type="button" aria-pressed="false">自动旋转</button>
       <a class="ghost" href="./ch12-first-power-up.html">改用二维离线练习</a>
     </div>
+    <p class="fineprint" id="viewHint">拖动或方向键旋转视角，滚轮或加、减号缩放，按 0 复位。</p>
   </section>
 
   <section class="panel" aria-labelledby="lessonTitle">
@@ -655,6 +661,7 @@ function render() {
   resetViewButton.disabled = !state.ready;
   rotateButton.disabled = !state.ready;
   labelBox.hidden = !state.ready;
+  canvas.tabIndex = state.ready ? 0 : -1;
 
   scenarioSelect.value = state.scenario;
   scenarioSelect.disabled = !state.ready;
@@ -894,6 +901,17 @@ function buildScene(THREE) {
   const DEFAULT_VIEW = { theta: 0.62, phi: 0.98 };
   let fitRadius = 178;
   let userAdjusted = false;
+
+  function clampRadius(value) {
+    return Math.min(fitRadius * 2.2, Math.max(fitRadius * 0.6, value));
+  }
+
+  function resetViewState() {
+    view.radius = fitRadius;
+    view.theta = DEFAULT_VIEW.theta;
+    view.phi = DEFAULT_VIEW.phi;
+    userAdjusted = false;
+  }
 
   function computeFitRadius() {
     const verticalFov = (camera.fov * Math.PI) / 180;
@@ -1165,7 +1183,7 @@ function buildScene(THREE) {
       const distance = Math.hypot(a.x - b.x, a.y - b.y);
       if (pinchDistance > 0) {
         userAdjusted = true;
-        view.radius = Math.min(fitRadius * 2.2, Math.max(fitRadius * 0.6, view.radius * (pinchDistance / distance)));
+        view.radius = clampRadius(view.radius * (pinchDistance / distance));
       }
       pinchDistance = distance;
       updateCamera();
@@ -1187,9 +1205,48 @@ function buildScene(THREE) {
   canvas.addEventListener("wheel", (event) => {
     event.preventDefault();
     userAdjusted = true;
-    view.radius = Math.min(fitRadius * 2.2, Math.max(fitRadius * 0.6, view.radius * Math.exp(event.deltaY * 0.0012)));
+    view.radius = clampRadius(view.radius * Math.exp(event.deltaY * 0.0012));
     updateCamera();
   }, { passive: false });
+
+  canvas.addEventListener("keydown", (event) => {
+    if (!state.ready || event.ctrlKey || event.altKey || event.metaKey) return;
+    const boost = event.shiftKey ? 3 : 1;
+    let handled = true;
+    switch (event.key) {
+      case "ArrowLeft":
+        view.theta += 0.12 * boost;
+        break;
+      case "ArrowRight":
+        view.theta -= 0.12 * boost;
+        break;
+      case "ArrowUp":
+        view.phi = Math.max(0.16, view.phi - 0.08 * boost);
+        break;
+      case "ArrowDown":
+        view.phi = Math.min(1.42, view.phi + 0.08 * boost);
+        break;
+      case "+":
+      case "=":
+        userAdjusted = true;
+        view.radius = clampRadius(view.radius * 0.9);
+        break;
+      case "-":
+      case "_":
+        userAdjusted = true;
+        view.radius = clampRadius(view.radius / 0.9);
+        break;
+      case "0":
+      case "Home":
+        resetViewState();
+        break;
+      default:
+        handled = false;
+    }
+    if (!handled) return;
+    event.preventDefault();
+    updateCamera();
+  });
 
   const projected = new THREE.Vector3();
   function layoutLabels() {
@@ -1242,10 +1299,7 @@ function buildScene(THREE) {
       autoRotate: view.autoRotate
     }),
     resetView() {
-      view.radius = fitRadius;
-      view.theta = DEFAULT_VIEW.theta;
-      view.phi = DEFAULT_VIEW.phi;
-      userAdjusted = false;
+      resetViewState();
       updateCamera();
     },
     toggleRotate() {

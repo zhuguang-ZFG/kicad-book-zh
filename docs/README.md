@@ -10,6 +10,6 @@
 | `emblem-sheet.png` / `emblem-sheet.html` | 徽记样张与对照页 |
 | `transition-*.png` | 章节过渡页版式检查稿；含 `check`、`final`、`p037` 等历史轮次 |
 | `interactive/ch12-first-power-up.html` | 第 12 章首次上电离线交互练习；覆盖查短路、限流和三段测轨，可切换按教学顺序绘制的白板讲解模式 |
-| `interactive/ch12-first-power-up-3d.html` | 第 12 章首次上电三维演示；结构示意，非实际 PCB 坐标；首次加载需联网取 Three.js |
+| `interactive/ch12-first-power-up-3d.html` | 第 12 章首次上电三维演示；结构示意，非实际 PCB 坐标；支持指针与键盘旋转/缩放；首次加载需联网取 Three.js |
 
 发布前若要保留这些图，应从当前 PDF 重新导出；否则应删除，避免被误认为当前页面或软件截图。
