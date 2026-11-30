@@ -81,7 +81,7 @@ python ../tools/check_book.py
 - EPUB：`yuyu-book/dist/kicad-book-zh.epub`（约 4.4MB，由 Pandoc 从单文件 HTML 转换）；
 - 交互附件：[第 12 章首次上电练习](docs/interactive/ch12-first-power-up.html)，离线单文件，含按教学顺序逐步绘制的白板讲解模式，书外可选练习，不进入 PDF；
 - 三维演示：[第 12 章首次上电三维演示](docs/interactive/ch12-first-power-up-3d.html)，结构示意（非实际 PCB 坐标），支持指针与键盘旋转、缩放；首次加载需联网取固定版本 Three.js，加载失败可在页面内退回离线二维练习；
-- 演示视频：[第 12 章首次上电三维演示录屏](https://github.com/zhuguang-ZFG/kicad-book-zh/releases/download/v0.1.5/ch12-first-power-up-3d-demo.mp4)（24.8 秒，1280×960，H.264 MP4，无旁白；随 v0.1.5 Release 提供，不进入 PDF）；
+- 演示视频：[第 12 章首次上电三维演示录屏](https://github.com/zhuguang-ZFG/kicad-book-zh/releases/download/v0.1.5-media/ch12-first-power-up-3d-demo.mp4)（24.8 秒，1280×960，H.264 MP4，无旁白；见独立补充 Release，不进入 PDF）；
 - 插图：`yuyu-book/illustrations/`，包含可独立引用的 SVG 与已署名的实物照片；官方截图在 `yuyu-book/screenshots/`；
 - 案例：`usb_breath_led` 为书中教学案例，不随书附带工程文件。
 
