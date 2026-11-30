@@ -43,7 +43,7 @@ tools/                       # 开发脚本
 ├── test_pdf_layout.py       # 构建后 PDF 版式回归（孤立尾页/表格代码名）
 ├── test_si_numbers.py       # 信号完整性数字闸门的变异测试
 ├── test_epub_css.py         # EPUB 窄屏样式回归（长代码词换行/表格溢出）
-├── test_epub_filter.py      # EPUB 过滤器锚点与 SVG 语义回归（需 pandoc 与 bs4）
+├── test_epub_filter.py      # EPUB 过滤器锚点与 SVG 语义回归（需 pandoc、bs4 与 lxml）
 ├── test_interactive_3d.py   # 第 12 章三维演示回归（断电/上电/短路/键盘）
 └── test_interactive_whiteboard.py  # 第 12 章白板讲解回归（步骤顺序与测点揭示）
 
@@ -70,7 +70,7 @@ STRUCTURE.md                 # 本文件
    - `python tools/test_interactive_whiteboard.py`
    - `python tools/test_interactive_3d.py`
    - `python tools/test_epub_css.py`（需 Playwright Chromium）
-   - `python tools/test_epub_filter.py`（需 pandoc 与 bs4）
+   - `python tools/test_epub_filter.py`（需 pandoc、bs4 与 lxml）
    - `python tools/check_book.py`
    - `python tools/test_pdf_layout.py`（先构建 PDF）
    - `cd yuyu-book && PYTHONPATH=. python -m yuyu_book --check --mermaid source`
