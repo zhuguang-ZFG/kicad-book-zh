@@ -72,12 +72,12 @@ python ../tools/check_book.py
 - 所有插图引用存在，符合 SVG 安全契约（无脚本/样式/id/href）；
 - 制造文件命令与 KiCad 10.0 CLI 文档逐项核对；
 - ERC/DRC 规则与流程按官方文档整理；
-- 参考来源在来源页列出；v0.1.4 发布 PDF 无空白页，共 209 页、25 个书签；2026-11-29 开发构建复验确认 HTML 元数据与书稿清单一致，PDF 无空白页，共 211 页、228 个书签。
+- 参考来源在来源页列出；v0.1.5 发布 PDF 无空白页，共 210 页、228 个书签（CI 构建，run 46365863296）；本地开发构建 211 页、228 个书签。
 
 ## 构建产物
 
 - HTML：`yuyu-book/dist/kicad-book-zh.html`（约 6.7MB，单文件可离线阅读）；
-- PDF：发布版 209 页，约 26.4MB，25 个书签，见 [Releases](https://github.com/zhuguang-ZFG/kicad-book-zh/releases/latest)；当前开发构建 211 页、约 15.0MB、228 个书签（新增 203 个小节入口），本地重建输出为 `yuyu-book/dist/kicad-book-zh.pdf`；
+- PDF：发布版 210 页，约 26.6MB，228 个书签（新增 203 个小节入口），见 [Releases](https://github.com/zhuguang-ZFG/kicad-book-zh/releases/latest)；本地重建输出为 `yuyu-book/dist/kicad-book-zh.pdf`（Windows 字体环境下 211 页、约 15.0MB，不作为发布件）；
 - EPUB：`yuyu-book/dist/kicad-book-zh.epub`（约 4.4MB，由 Pandoc 从单文件 HTML 转换）；
 - 交互附件：[第 12 章首次上电练习](docs/interactive/ch12-first-power-up.html)，离线单文件，含按教学顺序逐步绘制的白板讲解模式，书外可选练习，不进入 PDF；
 - 三维演示：[第 12 章首次上电三维演示](docs/interactive/ch12-first-power-up-3d.html)，结构示意（非实际 PCB 坐标），支持指针与键盘旋转、缩放；首次加载需联网取固定版本 Three.js，加载失败可在页面内退回离线二维练习；
