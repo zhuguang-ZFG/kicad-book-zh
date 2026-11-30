@@ -1,0 +1,1289 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>第 12 章 · 首次上电三维演示</title>
+<style>
+  :root {
+    --bg: #e9e3d7;
+    --surface: #f7f2e8;
+    --surface-2: #eee7da;
+    --ink: #1d2826;
+    --muted: #5c6864;
+    --line: #c9c0b1;
+    --line-strong: #9b9181;
+    --accent: #b45309;
+    --accent-ink: #fff7ed;
+    --accent-soft: #f3dfc2;
+    --ok: #166534;
+    --ok-soft: #d9f0df;
+    --bad: #991b1b;
+    --bad-soft: #f8dddd;
+    --stage: #ddd3c2;
+    --shadow: 0 18px 45px rgba(57, 45, 25, .12);
+    --focus: #0f766e;
+    --mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  [hidden] { display: none !important; }
+
+  html { min-width: 320px; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 8% 0%, rgba(180, 83, 9, .10), transparent 28rem),
+      radial-gradient(circle at 95% 18%, rgba(15, 118, 110, .08), transparent 24rem),
+      var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, select { font: inherit; color: inherit; }
+
+  button:focus-visible, select:focus-visible, a:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px; height: 1px;
+    margin: -1px; padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .page-head, .layout, .page-foot {
+    width: min(1120px, calc(100% - 32px));
+    margin-inline: auto;
+  }
+
+  .page-head { padding: 28px 0 14px; }
+
+  .kicker {
+    margin: 0 0 6px;
+    color: var(--accent);
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(1.5rem, 4vw, 2.15rem);
+    line-height: 1.2;
+  }
+
+  .lede {
+    max-width: 62ch;
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-size: .98rem;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+    padding-bottom: 12px;
+  }
+
+  .panel {
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+
+  .stage {
+    position: relative;
+    height: clamp(280px, 46vh, 460px);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background:
+      radial-gradient(circle at 50% 42%, #f4eee2, var(--stage) 70%);
+    overflow: hidden;
+  }
+
+  #board3d {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    cursor: grab;
+    user-select: none;
+  }
+
+  #board3d:active { cursor: grabbing; }
+
+  .labels {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    padding: 1px 7px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: rgba(247, 242, 232, .93);
+    color: var(--ink);
+    font-size: 11px;
+    line-height: 1.6;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(57, 45, 25, .14);
+  }
+
+  .label[data-target] {
+    border-color: var(--accent);
+    color: #7c3f06;
+    font-weight: 700;
+  }
+
+  .status {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    align-items: baseline;
+    margin: 0;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: rgba(247, 242, 232, .96);
+    font-size: .86rem;
+  }
+
+  .status[data-status-code="powered"] { border-color: #a7c9a9; background: #eef7ee; }
+  .status[data-status-code="short-blocked"],
+  .status[data-status-code="limit-blocked"] { border-color: #d8a3a3; background: var(--bad-soft); color: var(--bad); }
+  .status[data-status-code="complete"] { border-color: #a7c9a9; background: var(--ok-soft); color: var(--ok); }
+  .status[data-status-state="error"] { border-color: #d8a3a3; background: var(--bad-soft); color: var(--bad); }
+
+  .status-link { color: inherit; font-weight: 700; }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 10px;
+  }
+
+  .controls button, .answers button {
+    padding: 7px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 9px;
+    background: var(--surface-2);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .controls button:hover:not(:disabled), .answers button:hover:not(:disabled) {
+    border-color: var(--accent);
+  }
+
+  .controls button:disabled { opacity: .5; cursor: not-allowed; }
+
+  .answers button:disabled { opacity: .5; cursor: not-allowed; }
+
+  .controls .ghost {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: .86rem;
+    text-underline-offset: 3px;
+  }
+
+  .steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .steps li {
+    padding: 3px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: .82rem;
+  }
+
+  .steps li[data-state="current"] {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: #7c3f06;
+    font-weight: 700;
+  }
+
+  .steps li[data-state="done"] { border-color: #a7c9a9; color: var(--ok); }
+
+  .card h3 {
+    margin: 0 0 6px;
+    font-size: 1.1rem;
+    line-height: 1.35;
+  }
+
+  .card p { margin: 0 0 8px; }
+
+  .probe {
+    padding: 8px 10px;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: .9rem;
+  }
+
+  .scenario-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    align-items: center;
+    margin: 10px 0;
+    font-size: .9rem;
+  }
+
+  .scenario-row label { color: var(--muted); }
+
+  .scenario-row select {
+    max-width: 100%;
+    padding: 5px 8px;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+
+  .readout {
+    width: 100%;
+    margin: 10px 0;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: .9rem;
+  }
+
+  .readout caption {
+    padding-bottom: 6px;
+    color: var(--muted);
+    font-size: .82rem;
+    text-align: left;
+  }
+
+  .readout th, .readout td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  .readout thead th { color: var(--muted); font-size: .8rem; font-weight: 600; }
+
+  .readout td[data-value] { font-family: var(--mono); }
+
+  .readout tr[data-tone="ok"] td[data-verdict] { color: var(--ok); font-weight: 700; }
+  .readout tr[data-tone="bad"] td[data-verdict] { color: var(--bad); font-weight: 700; }
+  .readout tr[data-tone="idle"] td[data-verdict] { color: var(--muted); }
+
+  .question { margin: 10px 0 8px; font-weight: 600; }
+
+  .answers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .answers #nextButton {
+    margin-left: auto;
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .feedback { min-height: 1.5em; margin: 8px 0 0; color: var(--muted); font-size: .9rem; }
+
+  .fineprint {
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-size: .82rem;
+  }
+
+  .page-foot {
+    padding: 8px 0 28px;
+    color: var(--muted);
+    font-size: .84rem;
+  }
+
+  .page-foot a { color: inherit; }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    .stage { height: clamp(260px, 44vh, 380px); }
+    .controls .ghost { margin-left: 0; }
+  }
+
+  @media (max-width: 560px) {
+    .label[data-label="fuse"],
+    .label[data-label="ldo"],
+    .label[data-label="led"],
+    .label[data-label="resistor"],
+    .label[data-label="isp"] { display: none; }
+    .page-head { padding-top: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="page-head">
+  <p class="kicker">第 12 章 · 书外交互练习</p>
+  <h1>首次上电：三维演示</h1>
+  <p class="lede">沿 USB-C → F1 → LDO → ATtiny85 的供电路径走一遍。断电先查短路，限流 50–100 mA，再按 VBUS、+5V、+3V3 的顺序读数。几何为结构示意，不按实际 PCB 坐标或尺寸绘制。</p>
+</header>
+
+<main class="layout">
+  <section class="panel" aria-labelledby="sceneTitle">
+    <h2 id="sceneTitle" class="visually-hidden">三维板卡示意</h2>
+    <div class="stage" id="stage">
+      <canvas id="board3d" role="img" aria-label="ATtiny85 最小系统板结构示意：USB-C、保险丝、稳压器、单片机、LED 与三个测试点。拖动旋转，滚轮缩放。"></canvas>
+      <div class="labels" id="labels" aria-hidden="true">
+        <span class="label" data-label="usb">USB-C J1</span>
+        <span class="label" data-label="fuse">F1 保险丝</span>
+        <span class="label" data-label="ldo">U1 LDO</span>
+        <span class="label" data-label="mcu">U2 ATtiny85</span>
+        <span class="label" data-label="led">D1 LED</span>
+        <span class="label" data-label="resistor">R1 330 Ω</span>
+        <span class="label" data-label="isp">ISP 2×3</span>
+        <span class="label" data-label="vbus" data-target="vbus">TP1 VBUS</span>
+        <span class="label" data-label="plus5" data-target="plus5">TP2 +5V</span>
+        <span class="label" data-label="plus3v3" data-target="plus3v3">TP3 +3V3</span>
+        <span class="label" data-label="gnd">GND</span>
+      </div>
+      <p class="status" id="status" role="status" data-status-state="loading" data-status-code="loading">
+        <span id="statusText">正在加载三维库…</span>
+        <a class="status-link" id="fallbackLink" href="./ch12-first-power-up.html" hidden>改用二维离线练习</a>
+      </p>
+    </div>
+    <div class="controls">
+      <button id="resetView" type="button">复位视角</button>
+      <button id="toggleRotate" type="button" aria-pressed="false">自动旋转</button>
+      <a class="ghost" href="./ch12-first-power-up.html">改用二维离线练习</a>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="lessonTitle">
+    <h2 id="lessonTitle" class="visually-hidden">五步上电检查</h2>
+    <ol class="steps" id="stepList">
+      <li data-step="0">查短路</li>
+      <li data-step="1">设限流</li>
+      <li data-step="2">测 VBUS</li>
+      <li data-step="3">测 +5V</li>
+      <li data-step="4">测 +3V3</li>
+    </ol>
+
+    <article class="card">
+      <h3 id="stepTitle"></h3>
+      <p id="stepBrief"></p>
+      <p class="probe" id="stepProbe"></p>
+
+      <div class="scenario-row">
+        <label for="scenarioSelect">板况</label>
+        <select id="scenarioSelect">
+          <option value="normal">正常板</option>
+          <option value="short3v3">+3V3 对地短路</option>
+        </select>
+        <label for="limitSelect">限流</label>
+        <select id="limitSelect">
+          <option value="50">50 mA</option>
+          <option value="100" selected>100 mA</option>
+          <option value="500">500 mA</option>
+        </select>
+      </div>
+
+      <table class="readout" id="readout">
+        <caption>三段测轨：读数按步骤解锁；未上电时保持 —</caption>
+        <thead>
+          <tr><th scope="col">测点</th><th scope="col">读数</th><th scope="col">判定</th></tr>
+        </thead>
+        <tbody>
+          <tr data-rail="vbus" data-tone="idle"><th scope="row">VBUS</th><td data-value>—</td><td data-verdict>未测</td></tr>
+          <tr data-rail="plus5" data-tone="idle"><th scope="row">+5V</th><td data-value>—</td><td data-verdict>未测</td></tr>
+          <tr data-rail="plus3v3" data-tone="idle"><th scope="row">+3V3</th><td data-value>—</td><td data-verdict>未测</td></tr>
+        </tbody>
+      </table>
+
+      <p class="question" id="stepQuestion"></p>
+      <div class="answers">
+        <button type="button" data-answer="pass" id="passButton">正常</button>
+        <button type="button" data-answer="fail" id="failButton">异常</button>
+        <button type="button" id="nextButton" disabled>下一步</button>
+      </div>
+      <p class="feedback" id="feedback" aria-live="polite"></p>
+    </article>
+
+    <p class="fineprint">电压窗与第 12 章 §12.7 一致：VBUS、+5V 为 4.75–5.25 V，+3V3 为 3.14–3.47 V。三维几何只用于讲清供电顺序；D1 支路按 PB3 → R1 → D1 → GND 单独绘制，上电检查阶段不点亮。</p>
+  </section>
+</main>
+
+<footer class="page-foot">
+  需要离线阅读？<a href="./ch12-first-power-up.html">打开二维离线练习</a>。三维页首次加载需联网获取固定版本的 Three.js（0.180.0）。
+</footer>
+
+<noscript>
+  <p style="width:min(1120px,calc(100% - 32px));margin:0 auto 24px;">此演示需要 JavaScript。请改用 <a href="./ch12-first-power-up.html">二维离线练习</a>。</p>
+</noscript>
+
+<script type="module">
+const THREE_CDN = "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js";
+const RAILS = ["vbus", "plus5", "plus3v3"];
+const RANGES = {
+  vbus: [4.75, 5.25],
+  plus5: [4.75, 5.25],
+  plus3v3: [3.14, 3.47]
+};
+
+const SCENARIOS = {
+  normal: {
+    label: "正常板",
+    short: false,
+    shortOhm: null,
+    note: "VBUS 经 F1 送入 LDO，输出 +3V3 供 ATtiny85 与 LED。",
+    readings: { vbus: 5.02, plus5: 4.97, plus3v3: 3.31 }
+  },
+  short3v3: {
+    label: "+3V3 对地短路",
+    short: true,
+    shortOhm: 0.4,
+    note: "TP3 对 GND 接近短路，限流电源不允许合闸。",
+    readings: null
+  }
+};
+
+const STEPS = [
+  {
+    id: "short",
+    title: "断电先查三条电源轨的对地电阻",
+    brief: "万用表切到电阻或通断档，黑表笔固定在 GND，红表笔依次点 VBUS、+5V、+3V3。三处都应开路或高阻；出现接近 0 Ω 的读数就停下，不要上电。",
+    probe: "正常板三处都应是高阻。短路板的 TP3 会给出接近 0 Ω 的演示值。",
+    hint: "再核对一次：断电、黑表笔接 GND，三处都不应出现持续接近 0 Ω 的通路。",
+    question: "三条轨对地电阻正常吗？",
+    passLabel: "正常",
+    failLabel: "异常"
+  },
+  {
+    id: "limit",
+    title: "把首次上电的电流限在 50–100 mA",
+    brief: "用可调电源或带限流的 USB 口，把 5 V 输出限在 50–100 mA。限流降低短路或装错器件时的故障电流，但保不了接反；上电前仍要检查极性。",
+    probe: "在“限流”里选一个值。500 mA 不能用于首件上电。",
+    hint: "再核对一次：首件上电只用 50–100 mA，500 mA 会放大故障电流。",
+    question: "这个限流值能直接上电吗？",
+    passLabel: "合规",
+    failLabel: "超限"
+  },
+  {
+    id: "vbus",
+    title: "上电后先测 VBUS",
+    brief: "红表笔接 VBUS，黑表笔接 GND。第 12 章 §12.7 的记录表把 VBUS 合格范围定为 4.75–5.25 V。输入端先合格，后面的保险丝和稳压器才有讨论前提。",
+    probe: "TP1 在 USB-C 输入端。确认插头插稳、线缆和焊点没有松动。",
+    hint: "再核对一次：VBUS 的合格范围是 4.75–5.25 V，测的是 TP1 对 GND。",
+    question: "VBUS 读数在合格范围内吗？",
+    passLabel: "正常",
+    failLabel: "异常"
+  },
+  {
+    id: "plus5",
+    title: "再测保险丝之后的 +5V",
+    brief: "VBUS 正常后测 F1 之后的 +5V，范围同为 4.75–5.25 V。这里为 0 V 而 VBUS 正常，就把范围缩到保险丝、焊点和输入路径。",
+    probe: "TP2 在 F1 与稳压器之间。测前先断电确认 F1 没有断开。",
+    hint: "再核对一次：+5V 在 F1 之后，合格范围 4.75–5.25 V。",
+    question: "+5V 读数在合格范围内吗？",
+    passLabel: "正常",
+    failLabel: "异常"
+  },
+  {
+    id: "plus3v3",
+    title: "最后测 +3V3",
+    brief: "+3V3 合格范围是 3.14–3.47 V。三段都合格，才进入 ISP 读签名和烧录最小固件。",
+    probe: "TP3 在稳压器输出侧，也是本演示短路场景的故障点。D1 由 PB3 经 R1 驱动，上电检查阶段保持熄灭。",
+    hint: "再核对一次：+3V3 的合格范围是 3.14–3.47 V，测的是 TP3。",
+    question: "+3V3 读数在合格范围内吗？",
+    passLabel: "正常",
+    failLabel: "异常"
+  }
+];
+
+const state = {
+  ready: false,
+  error: null,
+  scenario: "normal",
+  step: 0,
+  limit: 100,
+  answered: null,
+  correct: false,
+  complete: false,
+  feedback: "",
+  powered: false,
+  blocked: null,
+  measurements: { vbus: null, plus5: null, plus3v3: null },
+  frames: 0,
+  reducedMotion: false
+};
+
+const stageEl = document.getElementById("stage");
+const canvas = document.getElementById("board3d");
+const labelBox = document.getElementById("labels");
+const statusEl = document.getElementById("status");
+const statusText = document.getElementById("statusText");
+const fallbackLink = document.getElementById("fallbackLink");
+const stepList = document.getElementById("stepList");
+const stepTitle = document.getElementById("stepTitle");
+const stepBrief = document.getElementById("stepBrief");
+const stepProbe = document.getElementById("stepProbe");
+const stepQuestion = document.getElementById("stepQuestion");
+const scenarioSelect = document.getElementById("scenarioSelect");
+const limitSelect = document.getElementById("limitSelect");
+const passButton = document.getElementById("passButton");
+const failButton = document.getElementById("failButton");
+const nextButton = document.getElementById("nextButton");
+const feedbackEl = document.getElementById("feedback");
+const resetViewButton = document.getElementById("resetView");
+const rotateButton = document.getElementById("toggleRotate");
+
+const readout = {};
+for (const rail of RAILS) {
+  const row = document.querySelector('[data-rail="' + rail + '"]');
+  readout[rail] = {
+    row,
+    value: row.querySelector("[data-value]"),
+    verdict: row.querySelector("[data-verdict]")
+  };
+}
+
+let sceneApi = null;
+
+const FAILURE_TEXT = {
+  "three-load-failed": "三维库加载失败：无法取得固定版本的 Three.js。请检查网络后刷新，或改用二维离线练习。",
+  "webgl-failed": "浏览器未能创建 WebGL 画布。请开启硬件加速后重试，或改用二维离线练习。"
+};
+
+function inRange(value, range) {
+  return value >= range[0] && value <= range[1];
+}
+
+function limitOk() {
+  return state.limit >= 50 && state.limit <= 100;
+}
+
+function truthForStep(index) {
+  if (index === 0) return SCENARIOS[state.scenario].short ? "fail" : "pass";
+  if (index === 1) return limitOk() ? "pass" : "fail";
+  const value = state.measurements[RAILS[index - 2]];
+  return value != null && inRange(value, RANGES[RAILS[index - 2]]) ? "pass" : "fail";
+}
+
+function vizState() {
+  return {
+    step: state.step,
+    powered: state.powered,
+    blocked: state.blocked,
+    measurements: { ...state.measurements }
+  };
+}
+
+function applyScene() {
+  if (sceneApi) sceneApi.apply(vizState());
+}
+
+function render() {
+  const step = STEPS[state.step];
+
+  stepTitle.textContent = step.title;
+  stepBrief.textContent = step.brief;
+  stepQuestion.textContent = step.question;
+
+  let probe = step.probe;
+  if (state.step === 0 && SCENARIOS[state.scenario].short) {
+    probe = "演示值：TP3 对 GND 约 " + SCENARIOS[state.scenario].shortOhm.toFixed(1) + " Ω，不是开路。正常板三处都应是高阻。";
+  }
+  if (state.step >= 2 && state.blocked) {
+    probe = "限流电源没有合闸，读数保持 —。先断电排除故障，再切换回正常板重测。";
+  }
+  stepProbe.textContent = probe;
+
+  [...stepList.children].forEach((item, index) => {
+    item.dataset.state = index === state.step ? "current" : index < state.step ? "done" : "todo";
+    if (index === state.step) item.setAttribute("aria-current", "step");
+    else item.removeAttribute("aria-current");
+  });
+
+  for (const rail of RAILS) {
+    const entry = readout[rail];
+    const value = state.measurements[rail];
+    const ok = value != null && inRange(value, RANGES[rail]);
+    entry.value.textContent = value == null ? "—" : value.toFixed(2) + " V";
+    entry.verdict.textContent = value == null ? (state.blocked ? "未上电" : "未测") : ok ? "合格" : "超限";
+    entry.row.dataset.tone = value == null ? "idle" : ok ? "ok" : "bad";
+  }
+
+  passButton.textContent = step.passLabel;
+  failButton.textContent = step.failLabel;
+  const answersLocked = !state.ready || state.complete || state.blocked !== null || state.correct;
+  passButton.disabled = answersLocked;
+  failButton.disabled = answersLocked;
+  nextButton.disabled = !state.correct || state.complete || state.blocked !== null;
+  nextButton.textContent = state.step === 4 ? "完成检查" : "下一步";
+  resetViewButton.disabled = !state.ready;
+  rotateButton.disabled = !state.ready;
+  labelBox.hidden = !state.ready;
+
+  scenarioSelect.value = state.scenario;
+  scenarioSelect.disabled = !state.ready;
+  limitSelect.value = String(state.limit);
+  limitSelect.disabled = !state.ready || state.step !== 1;
+
+  feedbackEl.textContent = state.feedback;
+
+  let statusState = "ready";
+  let statusCode = "unpowered";
+  let text = "断电检查：先完成短路检查，再设置限流。";
+  if (state.error) {
+    statusState = "error";
+    statusCode = state.error;
+    text = FAILURE_TEXT[state.error] || "三维演示加载失败。";
+  } else if (!state.ready) {
+    statusState = "loading";
+    statusCode = "loading";
+    text = "正在加载三维库…";
+  } else if (state.blocked === "short") {
+    statusCode = "short-blocked";
+    text = "已阻止上电：+3V3 对地短路未排除。读数保持 —。";
+  } else if (state.blocked === "limit") {
+    statusCode = "limit-blocked";
+    text = "已阻止上电：限流 " + state.limit + " mA 超出 50–100 mA。";
+  } else if (state.complete && state.scenario === "short3v3") {
+    statusCode = "complete";
+    text = "检查结束：短路板未上电，先排除故障再重测。";
+  } else if (state.complete) {
+    statusCode = "complete";
+    text = "五步检查完成：三段电压合格，可以进入 ISP 步骤。";
+  } else if (state.powered) {
+    statusCode = "powered";
+    text = "已上电：限流 " + state.limit + " mA，测点按步骤点亮。";
+  }
+
+  statusEl.dataset.statusState = statusState;
+  statusEl.dataset.statusCode = statusCode;
+  statusEl.dataset.powered = state.powered ? "true" : "false";
+  statusText.textContent = text;
+  fallbackLink.hidden = !state.error;
+}
+
+function resetRun() {
+  state.step = 0;
+  state.answered = null;
+  state.correct = false;
+  state.complete = false;
+  state.feedback = "";
+  state.powered = false;
+  state.blocked = null;
+  state.measurements = { vbus: null, plus5: null, plus3v3: null };
+}
+
+function powerUp() {
+  if (state.powered) return;
+  if (SCENARIOS[state.scenario].short) {
+    state.blocked = "short";
+    state.powered = false;
+    return;
+  }
+  if (!limitOk()) {
+    state.blocked = "limit";
+    state.powered = false;
+    return;
+  }
+  state.blocked = null;
+  state.powered = true;
+}
+
+function enterStep(index) {
+  state.step = Math.max(0, Math.min(STEPS.length - 1, index));
+  state.answered = null;
+  state.correct = false;
+  state.feedback = "";
+  if (state.step >= 2) {
+    powerUp();
+    if (state.powered) {
+      const rail = RAILS[state.step - 2];
+      const readings = SCENARIOS[state.scenario].readings;
+      if (readings && state.measurements[rail] == null) {
+        state.measurements[rail] = readings[rail];
+      }
+    }
+  }
+  render();
+  applyScene();
+}
+
+function answer(kind) {
+  if (passButton.disabled) return;
+  const ok = kind === truthForStep(state.step);
+  state.answered = kind;
+  state.correct = ok;
+  state.feedback = ok ? "判断正确。" : STEPS[state.step].hint;
+  render();
+  applyScene();
+}
+
+function next() {
+  if (nextButton.disabled) return;
+  if (state.step === STEPS.length - 1) {
+    state.complete = true;
+    state.feedback = state.blocked
+      ? "检查结束：上电被阻止，先排除短路再重测。"
+      : "五步检查完成。下一步是 ISP 读签名与烧录最小固件；D1 由 PB3 驱动，烧录后才会亮。";
+    render();
+    applyScene();
+    return;
+  }
+  enterStep(state.step + 1);
+}
+
+const api = {
+  version: "1.0.0",
+  isReady: () => state.ready,
+  selfCheck() {
+    if (state.error) {
+      return { ok: false, reason: state.error, labels: labelBox.children.length };
+    }
+    if (!state.ready || !sceneApi) {
+      return { ok: false, reason: "not-ready", labels: labelBox.children.length };
+    }
+    const info = sceneApi.info();
+    return {
+      ok: true,
+      version: api.version,
+      labels: labelBox.children.length,
+      targets: document.querySelectorAll("[data-target]").length,
+      meshes: info.meshes,
+      particles: info.particles,
+      frames: state.frames,
+      canvas: { width: canvas.width, height: canvas.height }
+    };
+  },
+  snapshot() {
+    const view = sceneApi ? sceneApi.view() : { radius: null, theta: null, phi: null, autoRotate: false };
+    return {
+      version: api.version,
+      ready: state.ready,
+      error: state.error,
+      step: state.step,
+      stepId: STEPS[state.step].id,
+      scenario: state.scenario,
+      scenarioLabel: SCENARIOS[state.scenario].label,
+      shortOhm: SCENARIOS[state.scenario].shortOhm,
+      limit: state.limit,
+      limitOk: limitOk(),
+      answered: state.answered,
+      correct: state.correct,
+      complete: state.complete,
+      powered: state.powered,
+      blocked: state.blocked,
+      flow: sceneApi ? sceneApi.flow() : { supply: false },
+      measurements: { ...state.measurements },
+      frames: state.frames,
+      reducedMotion: state.reducedMotion,
+      status: {
+        state: statusEl.dataset.statusState,
+        code: statusEl.dataset.statusCode,
+        text: statusText.textContent
+      },
+      view
+    };
+  },
+  setStep(index) {
+    enterStep(Number(index) || 0);
+    return state.step;
+  },
+  setScenario(id) {
+    if (!Object.prototype.hasOwnProperty.call(SCENARIOS, id)) return false;
+    state.scenario = id;
+    resetRun();
+    render();
+    applyScene();
+    return true;
+  },
+  setLimit(value) {
+    const limit = Number(value);
+    if (![50, 100, 500].includes(limit)) return false;
+    state.limit = limit;
+    if (state.step === 1) {
+      state.answered = null;
+      state.correct = false;
+      state.feedback = "";
+    }
+    render();
+    return true;
+  },
+  resetView() {
+    if (sceneApi) sceneApi.resetView();
+    return true;
+  },
+  toggleRotate() {
+    if (!sceneApi) return false;
+    const on = sceneApi.toggleRotate();
+    rotateButton.setAttribute("aria-pressed", on ? "true" : "false");
+    return on;
+  }
+};
+
+window.__powerup3d = api;
+
+passButton.addEventListener("click", () => answer("pass"));
+failButton.addEventListener("click", () => answer("fail"));
+nextButton.addEventListener("click", next);
+scenarioSelect.addEventListener("change", () => api.setScenario(scenarioSelect.value));
+limitSelect.addEventListener("change", () => api.setLimit(limitSelect.value));
+resetViewButton.addEventListener("click", () => api.resetView());
+rotateButton.addEventListener("click", () => api.toggleRotate());
+
+const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+state.reducedMotion = motionQuery.matches;
+motionQuery.addEventListener("change", (event) => {
+  state.reducedMotion = event.matches;
+  if (state.reducedMotion) rotateButton.setAttribute("aria-pressed", "false");
+  if (sceneApi) sceneApi.setReducedMotion(state.reducedMotion);
+});
+
+function fail(code, error) {
+  state.error = code;
+  state.ready = false;
+  if (error) console.warn("[powerup3d]", code, error);
+  render();
+}
+
+function buildScene(THREE) {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setClearColor(0x000000, 0);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(38, 1, 1, 1200);
+
+  const view = { radius: 178, theta: 0.62, phi: 0.98, autoRotate: false };
+  const DEFAULT_VIEW = { theta: 0.62, phi: 0.98 };
+  let fitRadius = 178;
+  let userAdjusted = false;
+
+  function computeFitRadius() {
+    const verticalFov = (camera.fov * Math.PI) / 180;
+    const horizontalFov = 2 * Math.atan(Math.tan(verticalFov / 2) * camera.aspect);
+    const horizontal = 66 / Math.tan(horizontalFov / 2);
+    const vertical = 42 / Math.tan(verticalFov / 2);
+    return Math.max(horizontal, vertical) * 1.12;
+  }
+
+  function updateCamera() {
+    const horizontal = view.radius * Math.sin(view.phi);
+    camera.position.set(
+      horizontal * Math.sin(view.theta),
+      view.radius * Math.cos(view.phi),
+      horizontal * Math.cos(view.theta)
+    );
+    camera.lookAt(0, 0, 0);
+  }
+  updateCamera();
+
+  scene.add(new THREE.HemisphereLight(0xfff4e0, 0x38423c, 1.5));
+  const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
+  keyLight.position.set(70, 120, 60);
+  scene.add(keyLight);
+  const rimLight = new THREE.DirectionalLight(0xbfd8ff, 0.7);
+  rimLight.position.set(-80, 60, -70);
+  scene.add(rimLight);
+
+  const board = new THREE.Group();
+  scene.add(board);
+
+  const mat = (color, options = {}) => new THREE.MeshStandardMaterial({
+    color,
+    roughness: 0.58,
+    metalness: 0.12,
+    ...options
+  });
+
+  const boardMaterial = mat(0x2f6b4f, { roughness: 0.82, metalness: 0.05 });
+  const copperMaterial = mat(0xc98a3d, { roughness: 0.4, metalness: 0.65, emissive: 0x000000 });
+  const goldMaterial = mat(0xd9a441, { roughness: 0.3, metalness: 0.85 });
+  const darkMaterial = mat(0x1b1f1e, { roughness: 0.7 });
+  const metalMaterial = mat(0xb8beb9, { roughness: 0.35, metalness: 0.8 });
+
+  const shape = new THREE.Shape();
+  const W = 120, D = 70, R = 7;
+  const sx = -W / 2, sz = -D / 2;
+  shape.moveTo(sx + R, sz);
+  shape.lineTo(sx + W - R, sz);
+  shape.quadraticCurveTo(sx + W, sz, sx + W, sz + R);
+  shape.lineTo(sx + W, sz + D - R);
+  shape.quadraticCurveTo(sx + W, sz + D, sx + W - R, sz + D);
+  shape.lineTo(sx + R, sz + D);
+  shape.quadraticCurveTo(sx, sz + D, sx, sz + D - R);
+  shape.lineTo(sx, sz + R);
+  shape.quadraticCurveTo(sx, sz, sx + R, sz);
+  const boardGeo = new THREE.ExtrudeGeometry(shape, {
+    depth: 3.2,
+    bevelEnabled: true,
+    bevelThickness: 0.7,
+    bevelSize: 0.7,
+    bevelSegments: 2,
+    curveSegments: 10
+  });
+  boardGeo.rotateX(-Math.PI / 2);
+  const boardMesh = new THREE.Mesh(boardGeo, boardMaterial);
+  board.add(boardMesh);
+
+  const TOP = 4.0;
+
+  function addBox(w, h, d, x, y, z, material) {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
+    mesh.position.set(x, y, z);
+    board.add(mesh);
+    return mesh;
+  }
+
+  function addCylinder(radius, height, x, y, z, material, segments = 24) {
+    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, height, segments), material);
+    mesh.position.set(x, y, z);
+    board.add(mesh);
+    return mesh;
+  }
+
+  // USB-C 连接器
+  addBox(22, 7, 16, -50, TOP + 3.5, 0, metalMaterial);
+  addBox(17, 3.4, 10, -46, TOP + 3.4, 0, darkMaterial);
+
+  // 保险丝 F1
+  addBox(9, 3, 6, -30, TOP + 1.5, 0, darkMaterial);
+
+  // 稳压器 U1（SOT-23-5 示意）
+  addBox(9, 2.6, 6, -11, TOP + 1.3, 0, darkMaterial);
+  for (const offset of [-2.6, 0, 2.6]) {
+    addBox(1.6, 0.6, 1.2, -11 + offset, TOP + 2.9, 2.6, metalMaterial);
+  }
+
+  // ATtiny85（DIP-8 示意）
+  addBox(24, 4.2, 13, 28, TOP + 2.1, 0, darkMaterial);
+  addCylinder(2.1, 0.4, 19.5, TOP + 4.3, 0, mat(0x2b3330, { roughness: 0.9 }), 20).rotation.z = Math.PI / 2;
+  for (let i = 0; i < 4; i += 1) {
+    const x = 19 + i * 6;
+    addBox(1.6, 0.8, 3.4, x, TOP + 0.4, 8.2, metalMaterial);
+    addBox(1.6, 0.8, 3.4, x, TOP + 0.4, -8.2, metalMaterial);
+  }
+
+  // LED 与限流电阻：PB3 → R1 → D1 → GND，独立于 +3V3 供电轨
+  const ledMaterial = mat(0xd23b2f, { roughness: 0.4 });
+  addCylinder(2.4, 3, 54, TOP + 1.5, 24, ledMaterial, 20);
+  addBox(4, 2.4, 10, 46, TOP + 1.2, 18, mat(0xd9c8a4, { roughness: 0.85 }));
+
+  // ISP 2×3 排针
+  for (let row = 0; row < 2; row += 1) {
+    for (let column = 0; column < 3; column += 1) {
+      addCylinder(1.15, 5, 2 + column * 5, TOP + 2.5, -26 + row * 5, goldMaterial, 16);
+    }
+  }
+
+  // 测试点与 GND 焊盘
+  const testpoints = {};
+  const tpSpec = {
+    vbus: { x: -40, z: 16, label: "TP1" },
+    plus5: { x: -22, z: 16, label: "TP2" },
+    plus3v3: { x: 2, z: 16, label: "TP3" }
+  };
+  for (const [rail, spec] of Object.entries(tpSpec)) {
+    addCylinder(3.2, 2, spec.x, TOP + 1, spec.z, goldMaterial, 28);
+    const ringMaterial = mat(0xd9a441, { emissive: 0xd9a441, emissiveIntensity: 0.15, roughness: 0.35, metalness: 0.5 });
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(3.6, 0.5, 10, 30), ringMaterial);
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.set(spec.x, TOP + 2.1, spec.z);
+    board.add(ring);
+    testpoints[rail] = ring;
+  }
+  addCylinder(3.2, 2, 30, TOP + 1, 26, goldMaterial, 28);
+
+  // 走线（示意，不是实际布线）
+  const traceMaterial = copperMaterial.clone();
+  traceMaterial.emissive = new THREE.Color(0xf2b35e);
+  traceMaterial.emissiveIntensity = 0;
+  const ledTraceMaterial = copperMaterial.clone();
+
+  function trace(points, width = 1.7, material = traceMaterial) {
+    for (let i = 0; i < points.length - 1; i += 1) {
+      const [x1, z1] = points[i];
+      const [x2, z2] = points[i + 1];
+      const length = Math.hypot(x2 - x1, z2 - z1);
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(length, 0.5, width), material);
+      mesh.position.set((x1 + x2) / 2, TOP + 0.3, (z1 + z2) / 2);
+      mesh.rotation.y = -Math.atan2(z2 - z1, x2 - x1);
+      board.add(mesh);
+    }
+  }
+
+  trace([[-44, 0], [-34.5, 0]]);
+  trace([[-40, 0], [-40, 16]]);
+  trace([[-25.5, 0], [-15.5, 0]]);
+  trace([[-22, 0], [-22, 16]]);
+  trace([[-6.5, 0], [16, 0]]);
+  trace([[2, 0], [2, 16]]);
+  trace([[37, 9.9], [46, 9.9], [46, 13]], 1.7, ledTraceMaterial);
+  trace([[46, 23], [52, 23]], 1.7, ledTraceMaterial);
+  trace([[54, 26], [33, 26]], 1.7, ledTraceMaterial);
+
+  // 电流粒子
+  const particleMaterial = new THREE.MeshBasicMaterial({ color: 0xf6c078 });
+  const supplyGroup = new THREE.Group();
+  scene.add(supplyGroup);
+  const particleCurves = [
+    new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-44, TOP + 1.2, 0),
+      new THREE.Vector3(-40, TOP + 1.2, 0),
+      new THREE.Vector3(-34.5, TOP + 1.2, 0)
+    ]),
+    new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-25.5, TOP + 1.2, 0),
+      new THREE.Vector3(-22, TOP + 1.2, 0),
+      new THREE.Vector3(-15.5, TOP + 1.2, 0)
+    ]),
+    new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-6.5, TOP + 1.2, 0),
+      new THREE.Vector3(2, TOP + 1.2, 0),
+      new THREE.Vector3(16, TOP + 1.2, 0)
+    ])
+  ];
+  const particles = [];
+  for (const curve of particleCurves) {
+    for (let i = 0; i < 2; i += 1) {
+      const mesh = new THREE.Mesh(new THREE.SphereGeometry(1.15, 10, 8), particleMaterial);
+      const t = (i + 0.5) / 2;
+      mesh.position.copy(curve.getPointAt(t));
+      supplyGroup.add(mesh);
+      particles.push({ mesh, curve, t, speed: 0.09 + i * 0.03 });
+    }
+  }
+  supplyGroup.visible = false;
+
+  // 标签锚点
+  const anchors = {
+    usb: new THREE.Vector3(-50, TOP + 9, 0),
+    fuse: new THREE.Vector3(-30, TOP + 6, 0),
+    ldo: new THREE.Vector3(-11, TOP + 6, 0),
+    mcu: new THREE.Vector3(28, TOP + 8, 0),
+    led: new THREE.Vector3(54, TOP + 6, 24),
+    resistor: new THREE.Vector3(46, TOP + 5, 18),
+    isp: new THREE.Vector3(7, TOP + 7, -26),
+    vbus: new THREE.Vector3(-40, TOP + 5, 16),
+    plus5: new THREE.Vector3(-22, TOP + 5, 16),
+    plus3v3: new THREE.Vector3(2, TOP + 5, 16),
+    gnd: new THREE.Vector3(30, TOP + 5, 26)
+  };
+
+  const labelItems = [...labelBox.children].map((el) => ({
+    el,
+    anchor: anchors[el.dataset.label]
+  }));
+
+  function apply(snapshot) {
+    traceMaterial.emissiveIntensity = snapshot.powered ? 0.85 : 0;
+    supplyGroup.visible = snapshot.powered;
+    for (const rail of RAILS) {
+      const measured = snapshot.measurements[rail] != null;
+      testpoints[rail].material.emissiveIntensity = measured ? 0.9 : 0.15;
+    }
+    const failing = snapshot.blocked === "short";
+    testpoints.plus3v3.material.color.setHex(failing ? 0xd64545 : 0xd9a441);
+    testpoints.plus3v3.material.emissive.setHex(failing ? 0xd64545 : 0xd9a441);
+  }
+
+  function resize() {
+    const width = stageEl.clientWidth;
+    const height = stageEl.clientHeight;
+    if (!width || !height) return;
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    fitRadius = computeFitRadius();
+    if (!userAdjusted) view.radius = fitRadius;
+    updateCamera();
+  }
+
+  const resizeObserver = new ResizeObserver(resize);
+  resizeObserver.observe(stageEl);
+  resize();
+
+  // 轨道与缩放
+  const pointers = new Map();
+  let pinchDistance = 0;
+
+  canvas.addEventListener("pointerdown", (event) => {
+    canvas.setPointerCapture(event.pointerId);
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      pinchDistance = Math.hypot(a.x - b.x, a.y - b.y);
+    }
+  });
+
+  canvas.addEventListener("pointermove", (event) => {
+    const previous = pointers.get(event.pointerId);
+    if (!previous) return;
+    const dx = event.clientX - previous.x;
+    const dy = event.clientY - previous.y;
+    previous.x = event.clientX;
+    previous.y = event.clientY;
+
+    if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      const distance = Math.hypot(a.x - b.x, a.y - b.y);
+      if (pinchDistance > 0) {
+        userAdjusted = true;
+        view.radius = Math.min(fitRadius * 2.2, Math.max(fitRadius * 0.6, view.radius * (pinchDistance / distance)));
+      }
+      pinchDistance = distance;
+      updateCamera();
+      return;
+    }
+
+    view.theta -= dx * 0.0062;
+    view.phi = Math.min(1.42, Math.max(0.16, view.phi - dy * 0.0052));
+    updateCamera();
+  });
+
+  function endPointer(event) {
+    pointers.delete(event.pointerId);
+    if (pointers.size < 2) pinchDistance = 0;
+  }
+  canvas.addEventListener("pointerup", endPointer);
+  canvas.addEventListener("pointercancel", endPointer);
+
+  canvas.addEventListener("wheel", (event) => {
+    event.preventDefault();
+    userAdjusted = true;
+    view.radius = Math.min(fitRadius * 2.2, Math.max(fitRadius * 0.6, view.radius * Math.exp(event.deltaY * 0.0012)));
+    updateCamera();
+  }, { passive: false });
+
+  const projected = new THREE.Vector3();
+  function layoutLabels() {
+    const width = stageEl.clientWidth;
+    const height = stageEl.clientHeight;
+    if (!width || !height) return;
+    for (const { el, anchor } of labelItems) {
+      if (!anchor) continue;
+      projected.copy(anchor).project(camera);
+      const x = (projected.x + 1) / 2 * width;
+      const y = (1 - projected.y) / 2 * height;
+      const visible = projected.z < 1 && x > -60 && x < width + 60 && y > -40 && y < height + 40;
+      el.style.visibility = visible ? "visible" : "hidden";
+      el.style.transform = "translate(-50%, -50%) translate(" + x.toFixed(1) + "px, " + y.toFixed(1) + "px)";
+    }
+  }
+
+  let last = performance.now();
+  function tick(now) {
+    const delta = Math.min((now - last) / 1000, 0.05);
+    last = now;
+
+    if (view.autoRotate && !state.reducedMotion) {
+      view.theta += delta * 0.34;
+      updateCamera();
+    }
+    if (supplyGroup.visible && !state.reducedMotion) {
+      for (const particle of particles) {
+        particle.t = (particle.t + delta * particle.speed) % 1;
+        particle.mesh.position.copy(particle.curve.getPointAt(particle.t));
+      }
+    }
+
+    renderer.render(scene, camera);
+    state.frames += 1;
+    layoutLabels();
+  }
+
+  renderer.setAnimationLoop(tick);
+
+  let meshCount = 0;
+  scene.traverse((object) => { if (object.isMesh) meshCount += 1; });
+
+  return {
+    apply,
+    view: () => ({
+      radius: Number(view.radius.toFixed(3)),
+      theta: Number(view.theta.toFixed(3)),
+      phi: Number(view.phi.toFixed(3)),
+      autoRotate: view.autoRotate
+    }),
+    resetView() {
+      view.radius = fitRadius;
+      view.theta = DEFAULT_VIEW.theta;
+      view.phi = DEFAULT_VIEW.phi;
+      userAdjusted = false;
+      updateCamera();
+    },
+    toggleRotate() {
+      view.autoRotate = !view.autoRotate;
+      return view.autoRotate;
+    },
+    setReducedMotion(reduced) {
+      if (reduced) view.autoRotate = false;
+    },
+    flow: () => ({ supply: supplyGroup.visible }),
+    info: () => ({ meshes: meshCount, particles: particles.length }),
+    resize
+  };
+}
+
+async function boot() {
+  let THREE;
+  try {
+    THREE = await import(THREE_CDN);
+  } catch (error) {
+    fail("three-load-failed", error);
+    return;
+  }
+  try {
+    sceneApi = buildScene(THREE);
+  } catch (error) {
+    fail("webgl-failed", error);
+    return;
+  }
+  state.ready = true;
+  state.reducedMotion = motionQuery.matches;
+  sceneApi.setReducedMotion(state.reducedMotion);
+  render();
+  applyScene();
+}
+
+render();
+boot();
+</script>
+</body>
+</html>
