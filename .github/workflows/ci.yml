@@ -27,12 +27,14 @@ jobs:
           cache-dependency-path: yuyu-book/requirements.txt
 
       - name: Install Python dependencies
-        run: python -m pip install -r yuyu-book/requirements.txt
+        run: |
+          python -m pip install -r yuyu-book/requirements.txt
+          python -m pip install beautifulsoup4==4.14.3
 
       - name: Install Chromium and CJK fonts
         run: |
           python -m playwright install --with-deps chromium
-          sudo apt-get install -y fonts-noto-cjk
+          sudo apt-get install -y fonts-noto-cjk pandoc
 
       - name: Run regression tests
         run: |
@@ -44,6 +46,8 @@ jobs:
           python tools/test_si_numbers.py
           python tools/test_interactive_whiteboard.py
           python tools/test_interactive_3d.py
+          python tools/test_epub_css.py
+          python tools/test_epub_filter.py
 
       - name: Build HTML and PDF
         working-directory: yuyu-book
