@@ -1,0 +1,139 @@
+{
+  "sceneId": "scene-03",
+  "canvas": {
+    "width": 1672,
+    "height": 941
+  },
+  "storyBasis": "测 +3V3，确认三路读数后进入 ISP。",
+  "sceneDurationMs": 13656,
+  "elements": [
+    {
+      "id": "ldo",
+      "label": "稳压器 LDO",
+      "sequence": 1,
+      "narrativeRole": "3.3V 来源",
+      "subtitle": "最后测稳压器输出的 +3V3，范围是 3.14 到 3.47 伏。",
+      "type": "object",
+      "region": {
+        "x": 806,
+        "y": 96,
+        "width": 266,
+        "height": 218
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 0,
+        "durationMs": 2800,
+        "maskPaddingPx": 16,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          830,
+          205
+        ],
+        "end": [
+          1048,
+          205
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "p33",
+      "label": "+3V3 测点",
+      "sequence": 2,
+      "narrativeRole": "第三级测量",
+      "subtitle": "最后测稳压器输出的 +3V3，范围是 3.14 到 3.47 伏。",
+      "type": "point",
+      "region": {
+        "x": 1054,
+        "y": 132,
+        "width": 83,
+        "height": 124
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 2900,
+        "durationMs": 2600,
+        "maskPaddingPx": 16,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1078,
+          193
+        ],
+        "end": [
+          1113,
+          193
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "mcu",
+      "label": "ATtiny85",
+      "sequence": 3,
+      "narrativeRole": "负载确认",
+      "subtitle": "三路都合格，才进入 ISP 读签名和烧录。",
+      "type": "object",
+      "region": {
+        "x": 1113,
+        "y": 85,
+        "width": 324,
+        "height": 242
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 5600,
+        "durationMs": 2800,
+        "maskPaddingPx": 16,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1137,
+          205
+        ],
+        "end": [
+          1414,
+          205
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "probes",
+      "label": "三路总览",
+      "sequence": 4,
+      "narrativeRole": "结果确认",
+      "subtitle": "这块板的三路读数是 5.02、4.97 和 3.31 伏。",
+      "type": "point",
+      "region": {
+        "x": 491,
+        "y": 155,
+        "width": 661,
+        "height": 100
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 8500,
+        "durationMs": 4400,
+        "maskPaddingPx": 16,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          515,
+          205
+        ],
+        "end": [
+          1129,
+          205
+        ],
+        "easing": "easeInOut"
+      }
+    }
+  ]
+}
