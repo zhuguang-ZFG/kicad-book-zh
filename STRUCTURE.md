@@ -48,10 +48,12 @@ tools/                       # 开发脚本
 ├── test_interactive_3d.py   # 第 12 章三维演示回归（断电/上电/短路/键盘）
 ├── test_interactive_whiteboard.py  # 第 12 章白板讲解回归（步骤顺序与测点揭示）
 ├── test_whiteboard_annotations.py  # SRT 白板标注回归（区域/顺序/字幕/时序）
+├── test_whiteboard_timeline.py     # 旁白成片时间轴回归（补间/字幕/总长）
 └── whiteboard/              # 第 12 章 SRT 白板动画素材与构建脚本
     ├── ch12.srt             # 12 条字幕
     ├── scenes.json          # 3 幕分镜与时长
     ├── build.py             # 校验、逐幕渲染、合并
+    ├── assemble.py          # 纸面补间、字幕烧录、旁白混音
     ├── art/                 # 无文字线稿 SVG/PNG
     └── annotations/         # 区域、顺序、时序与字幕关联
 
@@ -77,6 +79,7 @@ STRUCTURE.md                 # 本文件
    - `python tools/test_si_numbers.py`
    - `python tools/test_interactive_whiteboard.py`
    - `python tools/test_whiteboard_annotations.py`
+   - `python tools/test_whiteboard_timeline.py`
    - `python tools/test_interactive_3d.py`
    - `python tools/test_epub_css.py`（需 Playwright Chromium）
    - `python tools/test_epub_filter.py`（需 pandoc、bs4 与 lxml）

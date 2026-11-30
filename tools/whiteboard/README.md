@@ -14,7 +14,8 @@ tools/whiteboard/
 ├── art/ch12-diagram.svg                  # 无文字线稿源文件
 ├── art/ch12-diagram.png                  # 1672×941 渲染底图
 ├── annotations/ch12-scene-0*.json        # 区域、顺序、时序、字幕关联
-└── build.py                              # 校验 / 逐幕渲染 / 合并
+├── build.py                              # 校验 / 逐幕渲染 / 合并
+└── assemble.py                           # 纸面补间 + 字幕 + 旁白 + 响度
 ```
 
 线稿不含任何文字、数字或标签；颜色只保留三个测点的红、橙、蓝概念点缀。成片使用的手部素材基于上游 MIT 素材修改：笔杆标识替换为“小电讲电路”，保留原始透明通道与手部姿态。完整版权与许可文本见 `art/THIRD_PARTY_NOTICES.md`。
@@ -33,10 +34,16 @@ WHITEBOARD_SKILL=/path/to/srt-whiteboard-animation \
 
 # 默认输出
 # yuyu-book/dist/ch12-whiteboard.mp4
+
+# 带旁白/字幕的发布版：按 SRT 全局起点补纸面停留 + 烧录字幕 + 混音
+python tools/whiteboard/assemble.py --check
+python tools/whiteboard/assemble.py --render \
+  --audio /path/to/narration.wav \
+  --out yuyu-book/dist/ch12-whiteboard-narrated.mp4
 ```
 
-输出是按三幕时长的静默视觉预览：`merge_scenes.py` 只拼接各幕，不保留 SRT 的全局
-前后间隙；若要做逐字幕同步的旁白/字幕成片，需另配音频时间轴。
+`build.py` 只产出按幕时长的静默视觉预览；`assemble.py` 负责恢复 SRT 的全局前后间隙、
+烧录底部字幕，并把旁白归一化到 -16 LUFS。
 
 上游仓库默认用自带 `.venv`；若已执行过 `scripts/prepare_env.py`，`build.py` 会优先使用它。
 没有 `.venv` 时退回当前解释器，因此当前 Python 需要能 `import cv2, av`。
@@ -46,7 +53,7 @@ WHITEBOARD_SKILL=/path/to/srt-whiteboard-animation \
 - 首帧是干净纸底，未提前露线；
 - 三幕分别对应 SRT 的 1–5、6–10、11–12 条字幕；
 - 每幕最后至少停留 0.5 秒完整画面；
-- `python tools/test_whiteboard_annotations.py` 通过。
+- `python tools/test_whiteboard_annotations.py` 与 `python tools/test_whiteboard_timeline.py` 通过。
 
 ## 许可
 
