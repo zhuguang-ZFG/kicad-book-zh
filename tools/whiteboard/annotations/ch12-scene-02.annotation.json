@@ -1,0 +1,235 @@
+{
+  "sceneId": "scene-02",
+  "canvas": {
+    "width": 1672,
+    "height": 941
+  },
+  "storyBasis": "限流 100 mA 上电，按 VBUS、+5V 的顺序逐级测量。",
+  "sceneDurationMs": 27806,
+  "elements": [
+    {
+      "id": "meter",
+      "label": "万用表",
+      "sequence": 1,
+      "narrativeRole": "测量准备",
+      "subtitle": "先测 VBUS，合格范围是 4.75 到 5.25 伏。",
+      "type": "object",
+      "region": {
+        "x": 234,
+        "y": 586,
+        "width": 431,
+        "height": 289
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 0,
+        "durationMs": 3500,
+        "maskPaddingPx": 16,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          258,
+          730
+        ],
+        "end": [
+          641,
+          730
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "usb",
+      "label": "USB-C 输入",
+      "sequence": 2,
+      "narrativeRole": "电源起点",
+      "subtitle": "先测 VBUS，合格范围是 4.75 到 5.25 伏。",
+      "type": "structure",
+      "region": {
+        "x": 211,
+        "y": 79,
+        "width": 277,
+        "height": 224
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 3600,
+        "durationMs": 3000,
+        "maskPaddingPx": 16,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          234,
+          191
+        ],
+        "end": [
+          464,
+          191
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "vbus",
+      "label": "VBUS 测点",
+      "sequence": 3,
+      "narrativeRole": "第一级测量",
+      "subtitle": "先测 VBUS，合格范围是 4.75 到 5.25 伏。",
+      "type": "point",
+      "region": {
+        "x": 476,
+        "y": 132,
+        "width": 83,
+        "height": 124
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 6700,
+        "durationMs": 3000,
+        "maskPaddingPx": 16,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          500,
+          193
+        ],
+        "end": [
+          535,
+          193
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "fuse",
+      "label": "保险丝 F1",
+      "sequence": 4,
+      "narrativeRole": "路径分段",
+      "subtitle": "VBUS 正常，再测保险丝之后的 +5V。",
+      "type": "object",
+      "region": {
+        "x": 565,
+        "y": 144,
+        "width": 183,
+        "height": 124
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 9800,
+        "durationMs": 3000,
+        "maskPaddingPx": 16,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          588,
+          205
+        ],
+        "end": [
+          724,
+          205
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "p5",
+      "label": "+5V 测点",
+      "sequence": 5,
+      "narrativeRole": "第二级测量",
+      "subtitle": "如果这里掉到零伏，问题就缩小到保险丝、焊点和输入路径。",
+      "type": "point",
+      "region": {
+        "x": 736,
+        "y": 132,
+        "width": 83,
+        "height": 124
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 12900,
+        "durationMs": 3500,
+        "maskPaddingPx": 16,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          759,
+          193
+        ],
+        "end": [
+          795,
+          193
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "ldo",
+      "label": "稳压器 LDO",
+      "sequence": 6,
+      "narrativeRole": "下一级电源",
+      "subtitle": "如果这里掉到零伏，问题就缩小到保险丝、焊点和输入路径。",
+      "type": "object",
+      "region": {
+        "x": 806,
+        "y": 96,
+        "width": 266,
+        "height": 218
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 16500,
+        "durationMs": 3500,
+        "maskPaddingPx": 16,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          830,
+          205
+        ],
+        "end": [
+          1048,
+          205
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "probes",
+      "label": "三路测点",
+      "sequence": 7,
+      "narrativeRole": "顺序总览",
+      "subtitle": "三路都合格，才进入 ISP 读签名和烧录。",
+      "type": "point",
+      "region": {
+        "x": 491,
+        "y": 155,
+        "width": 637,
+        "height": 100
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 20100,
+        "durationMs": 6000,
+        "maskPaddingPx": 16,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          515,
+          205
+        ],
+        "end": [
+          1105,
+          205
+        ],
+        "easing": "easeInOut"
+      }
+    }
+  ]
+}

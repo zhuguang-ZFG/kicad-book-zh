@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" width="1672" height="941">
+  <rect width="1672" height="941" fill="#F5EBD7"/>
+  <g transform="translate(116.2,-145.4) scale(1.18)" stroke="#3d3d3d" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- USB-C -->
+    <rect x="100" y="220" width="190" height="150" rx="18"/>
+    <rect x="132" y="270" width="88" height="52" rx="10"/>
+    <path d="M176 282v28M164 290l12 8 12-8"/>
+    <!-- power path -->
+    <path d="M290 295H390M520 295H600M790 295H860"/>
+    <!-- fuse -->
+    <rect x="390" y="265" width="130" height="60" rx="9"/>
+    <path d="M408 295c10-16 20 16 30 0s20 16 30 0 20 16 30 0 14 8 24 0"/>
+    <!-- LDO -->
+    <rect x="600" y="230" width="190" height="140" rx="14"/>
+    <path d="M650 268l70 42-70 42zM650 310h30M720 310h36"/>
+    <!-- MCU -->
+    <rect x="860" y="220" width="240" height="150" rx="14"/>
+    <path d="M880 250a6 6 0 1 0 12 0 6 6 0 1 0-12 0"/>
+    <path d="M900 220v-16M940 220v-16M980 220v-16M1020 220v-16M1060 220v-16M900 370v16M940 370v16M980 370v16M1020 370v16M1060 370v16"/>
+    <!-- ground rail -->
+    <path d="M150 540H1080M195 370v170M695 370v170M980 370v170"/>
+    <path d="M695 540v30M665 570h60M675 582h40M685 594h20"/>
+    <!-- test points -->
+    <path d="M340 240v40M560 240v40M825 240v40"/>
+    <path d="M340 325v15M560 325v15M825 325v15"/>
+    <!-- meter -->
+    <rect x="120" y="640" width="320" height="200" rx="18"/>
+    <rect x="150" y="668" width="190" height="82" rx="8"/>
+    <path d="M245 742l44-26"/>
+    <path d="M245 742a6 6 0 1 0 0.1 0"/>
+    <path d="M190 840v28M380 840v28"/>
+    <path d="M190 868c-18 0-18 24 0 24h28M380 868h40"/>
+    <!-- conceptual probe path -->
+    <path d="M420 742c50 0 60-30 100-30h40" stroke="#b45309" stroke-dasharray="8 10" stroke-width="2.4"/>
+  </g>
+  <!-- coloured probe accents -->
+  <g transform="translate(116.2,-145.4) scale(1.18)" stroke="#F5EBD7" stroke-width="3">
+    <circle cx="340" cy="295" r="15" fill="#F5EBD7"/>
+    <circle cx="560" cy="295" r="15" fill="#F5EBD7"/>
+    <circle cx="825" cy="295" r="15" fill="#F5EBD7"/>
+    <circle cx="340" cy="295" r="7" fill="#c0392b" stroke="none"/>
+    <circle cx="560" cy="295" r="7" fill="#d97706" stroke="none"/>
+    <circle cx="825" cy="295" r="7" fill="#2563eb" stroke="none"/>
+  </g>
+</svg>

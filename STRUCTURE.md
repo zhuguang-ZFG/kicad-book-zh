@@ -46,7 +46,14 @@ tools/                       # 开发脚本
 ├── test_epub_css.py         # EPUB 窄屏样式回归（长代码词换行/表格溢出）
 ├── test_epub_filter.py      # EPUB 过滤器锚点与 SVG 语义回归（需 pandoc、bs4 与 lxml）
 ├── test_interactive_3d.py   # 第 12 章三维演示回归（断电/上电/短路/键盘）
-└── test_interactive_whiteboard.py  # 第 12 章白板讲解回归（步骤顺序与测点揭示）
+├── test_interactive_whiteboard.py  # 第 12 章白板讲解回归（步骤顺序与测点揭示）
+├── test_whiteboard_annotations.py  # SRT 白板标注回归（区域/顺序/字幕/时序）
+└── whiteboard/              # 第 12 章 SRT 白板动画素材与构建脚本
+    ├── ch12.srt             # 12 条字幕
+    ├── scenes.json          # 3 幕分镜与时长
+    ├── build.py             # 校验、逐幕渲染、合并
+    ├── art/                 # 无文字线稿 SVG/PNG
+    └── annotations/         # 区域、顺序、时序与字幕关联
 
 docs/                        # 版式检查稿、书外交互页与改进记录（不随书发布）
 .gitignore
@@ -69,6 +76,7 @@ STRUCTURE.md                 # 本文件
    - `python tools/test_pdf_cleanup.py`
    - `python tools/test_si_numbers.py`
    - `python tools/test_interactive_whiteboard.py`
+   - `python tools/test_whiteboard_annotations.py`
    - `python tools/test_interactive_3d.py`
    - `python tools/test_epub_css.py`（需 Playwright Chromium）
    - `python tools/test_epub_filter.py`（需 pandoc、bs4 与 lxml）

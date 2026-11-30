@@ -1,0 +1,331 @@
+{
+  "sceneId": "scene-01",
+  "canvas": {
+    "width": 1672,
+    "height": 941
+  },
+  "storyBasis": "断电状态下先用万用表确认三条电源轨对地没有短路。",
+  "sceneDurationMs": 29104,
+  "elements": [
+    {
+      "id": "usb",
+      "label": "USB-C 输入",
+      "sequence": 1,
+      "narrativeRole": "场景铺垫",
+      "subtitle": "板子焊完，先别急着插电。",
+      "type": "structure",
+      "region": {
+        "x": 211,
+        "y": 79,
+        "width": 277,
+        "height": 224
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 0,
+        "durationMs": 2800,
+        "maskPaddingPx": 16,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          234,
+          191
+        ],
+        "end": [
+          464,
+          191
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "vbus",
+      "label": "VBUS 测点",
+      "sequence": 2,
+      "narrativeRole": "第一个测点",
+      "subtitle": "万用表切到电阻档，黑表笔固定在 GND，红表笔依次点 VBUS、+5V 和 +3V3。",
+      "type": "point",
+      "region": {
+        "x": 476,
+        "y": 132,
+        "width": 83,
+        "height": 124
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 2900,
+        "durationMs": 2600,
+        "maskPaddingPx": 16,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          500,
+          193
+        ],
+        "end": [
+          535,
+          193
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "fuse",
+      "label": "保险丝 F1",
+      "sequence": 3,
+      "narrativeRole": "电源路径",
+      "subtitle": "万用表切到电阻档，黑表笔固定在 GND，红表笔依次点 VBUS、+5V 和 +3V3。",
+      "type": "object",
+      "region": {
+        "x": 565,
+        "y": 144,
+        "width": 183,
+        "height": 124
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 5600,
+        "durationMs": 2400,
+        "maskPaddingPx": 16,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          588,
+          205
+        ],
+        "end": [
+          724,
+          205
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "p5",
+      "label": "+5V 测点",
+      "sequence": 4,
+      "narrativeRole": "第二个测点",
+      "subtitle": "万用表切到电阻档，黑表笔固定在 GND，红表笔依次点 VBUS、+5V 和 +3V3。",
+      "type": "point",
+      "region": {
+        "x": 736,
+        "y": 132,
+        "width": 83,
+        "height": 124
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 8100,
+        "durationMs": 2400,
+        "maskPaddingPx": 16,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          759,
+          193
+        ],
+        "end": [
+          795,
+          193
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "ldo",
+      "label": "稳压器 LDO",
+      "sequence": 5,
+      "narrativeRole": "电源路径",
+      "subtitle": "万用表切到电阻档，黑表笔固定在 GND，红表笔依次点 VBUS、+5V 和 +3V3。",
+      "type": "object",
+      "region": {
+        "x": 806,
+        "y": 96,
+        "width": 266,
+        "height": 218
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 10600,
+        "durationMs": 2900,
+        "maskPaddingPx": 16,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          830,
+          205
+        ],
+        "end": [
+          1048,
+          205
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "p33",
+      "label": "+3V3 测点",
+      "sequence": 6,
+      "narrativeRole": "第三个测点",
+      "subtitle": "万用表切到电阻档，黑表笔固定在 GND，红表笔依次点 VBUS、+5V 和 +3V3。",
+      "type": "point",
+      "region": {
+        "x": 1054,
+        "y": 132,
+        "width": 83,
+        "height": 124
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 13600,
+        "durationMs": 2400,
+        "maskPaddingPx": 16,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1078,
+          193
+        ],
+        "end": [
+          1113,
+          193
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "mcu",
+      "label": "ATtiny85",
+      "sequence": 7,
+      "narrativeRole": "负载端",
+      "subtitle": "正常板三处都应该是高阻；只要有一处接近零欧，立刻停下。",
+      "type": "object",
+      "region": {
+        "x": 1113,
+        "y": 85,
+        "width": 324,
+        "height": 242
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 16100,
+        "durationMs": 2900,
+        "maskPaddingPx": 16,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1137,
+          205
+        ],
+        "end": [
+          1414,
+          205
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "gnd",
+      "label": "GND 回路",
+      "sequence": 8,
+      "narrativeRole": "共同参考",
+      "subtitle": "正常板三处都应该是高阻；只要有一处接近零欧，立刻停下。",
+      "type": "structure",
+      "region": {
+        "x": 258,
+        "y": 439,
+        "width": 1180,
+        "height": 159
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 19100,
+        "durationMs": 2800,
+        "maskPaddingPx": 16,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          281,
+          518
+        ],
+        "end": [
+          1414,
+          518
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "meter",
+      "label": "万用表",
+      "sequence": 9,
+      "narrativeRole": "测量工具",
+      "subtitle": "正常板三处都应该是高阻；只要有一处接近零欧，立刻停下。",
+      "type": "object",
+      "region": {
+        "x": 234,
+        "y": 586,
+        "width": 431,
+        "height": 289
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 22000,
+        "durationMs": 3500,
+        "maskPaddingPx": 16,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          258,
+          730
+        ],
+        "end": [
+          641,
+          730
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "probe",
+      "label": "表笔落点",
+      "sequence": 10,
+      "narrativeRole": "动作收尾",
+      "subtitle": "只要有一处接近零欧，立刻停下。",
+      "type": "action",
+      "region": {
+        "x": 576,
+        "y": 563,
+        "width": 283,
+        "height": 260
+      },
+      "reveal": {
+        "direction": "right_to_left",
+        "startMs": 25600,
+        "durationMs": 2800,
+        "maskPaddingPx": 16,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          600,
+          692
+        ],
+        "end": [
+          836,
+          692
+        ],
+        "easing": "easeInOut"
+      }
+    }
+  ]
+}
