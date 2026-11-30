@@ -27,6 +27,7 @@ tools/whiteboard/
 python tools/whiteboard/build.py --check
 
 # 渲染并合并（需要上游 skill 的依赖：opencv-python、numpy、av、Pillow）
+# 线稿清晰，固定用 --ink-path skeleton，避免上游 grid 空掩码分支的已知参数错误
 WHITEBOARD_SKILL=/path/to/srt-whiteboard-animation \
   python tools/whiteboard/build.py --render
 
