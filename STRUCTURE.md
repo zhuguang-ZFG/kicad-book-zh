@@ -41,9 +41,13 @@ tools/                       # 开发脚本
 ├── test_readme_links.py     # README 相对链接回归测试
 ├── test_pdf_cleanup.py      # PDF 浏览器异常关闭回归测试
 ├── test_pdf_layout.py       # 构建后 PDF 版式回归（孤立尾页/表格代码名）
-└── test_si_numbers.py       # 信号完整性数字闸门的变异测试
+├── test_si_numbers.py       # 信号完整性数字闸门的变异测试
+├── test_epub_css.py         # EPUB 窄屏样式回归（长代码词换行/表格溢出）
+├── test_epub_filter.py      # EPUB 过滤器锚点与 SVG 语义回归（需 pandoc）
+├── test_interactive_3d.py   # 第 12 章三维演示回归（断电/上电/短路/键盘）
+└── test_interactive_whiteboard.py  # 第 12 章白板讲解回归（步骤顺序与测点揭示）
 
-docs/                        # 预览、截图、发布包
+docs/                        # 版式检查稿、书外交互页与改进记录（不随书发布）
 .gitignore
 README.md                    # 读者阅读的使用说明
 STRUCTURE.md                 # 本文件
@@ -63,9 +67,12 @@ STRUCTURE.md                 # 本文件
    - `python tools/test_book_metadata.py`
    - `python tools/test_pdf_cleanup.py`
    - `python tools/test_si_numbers.py`
+   - `python tools/test_interactive_whiteboard.py`
+   - `python tools/test_interactive_3d.py`
    - `python tools/check_book.py`
    - `python tools/test_pdf_layout.py`（先构建 PDF）
    - `cd yuyu-book && PYTHONPATH=. python -m yuyu_book --check --mermaid source`
+   - 改动 EPUB 样式或过滤器（`yuyu-book/epub.css`、`yuyu-book/epub.lua`）时，另需 pandoc 与 bs4，运行 `python tools/test_epub_css.py` 与 `python tools/test_epub_filter.py`；这两项不在 CI 中。
 5. 版本更新时更新 `manifest.json` 中的日期和版本号。
 6. 关键词式事实检查必须同时覆盖应拒绝的诊断用语与应接受的否定/解释用语；否定用例应包含自然长表述，并确认同段后续独立诊断仍会触发。
 7. README 的本地 Markdown 链接必须由 `check_book.py` 验证目标存在；回归覆盖损坏路径、编码路径与应忽略的外链/代码示例。
