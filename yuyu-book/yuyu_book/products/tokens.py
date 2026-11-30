@@ -103,7 +103,7 @@ FAVICON = ('<link rel="icon" href="data:image/svg+xml,%3Csvg '
            "fill='%23B4472F'/%3E%3C/svg%3E\">")
 
 # The brush rule under a page title: two dry-brush strokes and a drop of ink.
-BRUSH = ('<svg class="brush" viewBox="0 0 190 10" aria-hidden="true">'
+BRUSH = ('<svg xmlns="http://www.w3.org/2000/svg" class="brush" viewBox="0 0 190 10" aria-hidden="true">'
          '<path d="M4 6q30-4.5 62-2.5t72-1q24 .2 46 1.8" fill="none" '
          'stroke="currentColor" stroke-width="2.4" stroke-linecap="round" '
          'opacity=".85"/><path d="M152 5.6q10-.6 20-.2" fill="none" '

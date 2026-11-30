@@ -5,7 +5,7 @@ import math
 import random
 import re
 
-WHEEL_SVG = """<svg class="wheel" viewBox="0 0 200 200" role="img" aria-hidden="true">
+WHEEL_SVG = """<svg xmlns="http://www.w3.org/2000/svg" class="wheel" viewBox="0 0 200 200" role="img" aria-hidden="true">
 <defs><path id="spoke" d="M100 100q2.6-18.5.4-38.5t1.2-43.5"
  stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></defs>
 <path d="M104.5 12.6a88 89 0 0 1-2.4 175.4A89 87.2 0 0 1 104.5 12.6"
@@ -97,7 +97,7 @@ def ink_mark(kind: str) -> str:
     body = INK_MARKS.get(kind)
     if not body:
         return ""
-    return (f'<svg class="ink-mark" viewBox="0 0 16 16" aria-hidden="true"'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" class="ink-mark" viewBox="0 0 16 16" aria-hidden="true"'
             f' fill="none" stroke="currentColor" stroke-width="1.4"'
             f' stroke-linecap="round" stroke-linejoin="round">{body}</svg>')
 
@@ -139,7 +139,7 @@ def trace(seed: str) -> str:
     ex, ey = nodes[-1]
     out.append(f'<path stroke-width="1.2" d="M{ex + 1.8:.1f} {ey - 3.3:.1f}v6.6"/>')
     return _self_inking(
-        f'<svg class="ch-trace" viewBox="0 0 250 22" aria-hidden="true"'
+        f'<svg xmlns="http://www.w3.org/2000/svg" class="ch-trace" viewBox="0 0 250 22" aria-hidden="true"'
         f' fill="none" stroke="currentColor" stroke-linecap="round"'
         f' stroke-linejoin="round">{"".join(out)}</svg>')
 
@@ -195,7 +195,7 @@ def route_map(seed: str, count: int) -> str:
                    f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="1.1" fill="currentColor"'
                    f' stroke="none"/>')
     return _self_inking(
-        f'<svg class="pd-route" viewBox="0 0 320 40" aria-hidden="true"'
+        f'<svg xmlns="http://www.w3.org/2000/svg" class="pd-route" viewBox="0 0 320 40" aria-hidden="true"'
         f' fill="none" stroke="currentColor" stroke-linecap="round"'
         f' stroke-linejoin="round">{"".join(out)}</svg>')
 
@@ -231,7 +231,7 @@ def rut(seed: str) -> str:
         sx, sy = rng.uniform(40, 186), rng.uniform(top + 3.4, low + 3.2)
         out.append(f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="{rng.uniform(.6, 1.1):.1f}"'
                    f' opacity=".45" fill="currentColor" stroke="none"/>')
-    return (f'<svg class="ch-rut" viewBox="0 0 250 22" aria-hidden="true"'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" class="ch-rut" viewBox="0 0 250 22" aria-hidden="true"'
             f' fill="none" stroke="currentColor" stroke-linecap="round"'
             f' stroke-linejoin="round">{"".join(out)}</svg>')
 
@@ -303,7 +303,7 @@ def itinerary(seed: str, legs: list[tuple[str, list[tuple[str, str]]]],
                        f'stroke-width="1.1" opacity=".75"/>'
                        f'<circle cx="{ex + d * 16:.1f}" cy="{y:.1f}" r="2.2"/>')
     return _self_inking(
-        f'<svg class="itinerary" viewBox="0 0 {width:.0f} {height:.0f}"'
+        f'<svg xmlns="http://www.w3.org/2000/svg" class="itinerary" viewBox="0 0 {width:.0f} {height:.0f}"'
         f' aria-hidden="true" fill="none" stroke="currentColor"'
         f' stroke-linecap="round" stroke-linejoin="round">{"".join(out)}</svg>')
 
@@ -321,7 +321,7 @@ def key_mark(kind: str) -> str:
                    ' d="M2 11h13.5"/>'
                    '<circle cx="18.6" cy="11" r="2.6" stroke-width="1.1"/>'),
     }[kind]
-    return (f'<svg class="rmk rmk-{kind}" viewBox="0 0 22 22" aria-hidden="true"'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" class="rmk rmk-{kind}" viewBox="0 0 22 22" aria-hidden="true"'
             f' fill="none" stroke="currentColor" stroke-width="1.2"'
             f' stroke-linecap="round" stroke-linejoin="round">{body}</svg>')
 
@@ -329,7 +329,7 @@ def key_mark(kind: str) -> str:
 def knot() -> str:
     """The mark a section break carries: two pads joined by a coupling, drawn
     once and repeated ~110 times per edition, where a typed ❖ used to sit."""
-    return ('<svg class="hr-knot" viewBox="0 0 56 14" aria-hidden="true"'
+    return ('<svg xmlns="http://www.w3.org/2000/svg" class="hr-knot" viewBox="0 0 56 14" aria-hidden="true"'
             ' fill="none" stroke="currentColor" stroke-width="1.2"'
             ' stroke-linecap="round">'
             '<path d="M2.4 7.2c3.6-.3 7.6-.3 11.6-.1"/>'
