@@ -40,6 +40,7 @@ def main() -> int:
     hand = (WB / "art" / "drawing-hand.png").read_bytes()
     assert hand[:8] == b"\x89PNG\r\n\x1a\n"
     assert (int.from_bytes(hand[16:20], "big"), int.from_bytes(hand[20:24], "big")) == (1069, 1472)
+    assert (WB / "art" / "THIRD_PARTY_NOTICES.md").is_file()
     print("WHITEBOARD ANNOTATIONS OK")
     return 0
 

@@ -17,7 +17,7 @@ tools/whiteboard/
 └── build.py                              # 校验 / 逐幕渲染 / 合并
 ```
 
-线稿不含任何文字、数字或标签；颜色只保留三个测点的红、橙、蓝概念点缀。成片使用项目自制的手部素材，笔杆标识为“小电讲电路”；上游手部素材为 MIT，已替换笔杆文字，不保留第三方作者标识。
+线稿不含任何文字、数字或标签；颜色只保留三个测点的红、橙、蓝概念点缀。成片使用的手部素材基于上游 MIT 素材修改：笔杆标识替换为“小电讲电路”，保留原始透明通道与手部姿态。完整版权与许可文本见 `art/THIRD_PARTY_NOTICES.md`。
 
 ## 命令
 
@@ -50,4 +50,4 @@ WHITEBOARD_SKILL=/path/to/srt-whiteboard-animation \
 
 ## 许可
 
-上游 `srt-whiteboard-animation` 为 MIT；本目录的字幕来自本书，线稿与标注由本项目维护。
+上游 `srt-whiteboard-animation` 为 MIT；手部素材的完整版权与许可文本见 `art/THIRD_PARTY_NOTICES.md`。本目录的字幕来自本书，线稿与标注由本项目维护。
