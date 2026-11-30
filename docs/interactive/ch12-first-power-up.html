@@ -137,6 +137,11 @@
     background: var(--surface);
   }
 
+  .ghost[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
   .controls {
     display: flex;
     flex-wrap: wrap;
@@ -200,6 +205,62 @@
   }
 
   .bench > * { position: relative; z-index: 1; }
+
+  .bench[data-whiteboard="true"] {
+    --bench: #f5ebd7;
+    --surface: #fbf4e6;
+    --surface-2: #eee2cd;
+    --ink: #3b3832;
+    --muted: #6b6458;
+    --line: #c8b99f;
+    --line-strong: #756b5b;
+    --accent: #b45309;
+    --accent-soft: #f0d7b5;
+    --ok: #166534;
+    --ok-soft: #d9f0df;
+    --bad: #991b1b;
+    --bad-soft: #f8dddd;
+    background: var(--bench);
+    color: var(--ink);
+  }
+
+  .bench[data-whiteboard="true"]::before { opacity: 0; }
+
+  .bench[data-whiteboard="true"] [data-draw] {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  .bench[data-whiteboard="true"] [data-draw][data-drawn="true"] {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .bench[data-whiteboard="true"] .node {
+    border-color: var(--line-strong);
+    border-radius: 18px 14px 16px 12px;
+    box-shadow: none;
+  }
+
+  .bench[data-whiteboard="true"] .node[data-drawn="true"],
+  .bench[data-whiteboard="true"] .testpoint[data-drawn="true"],
+  .bench[data-whiteboard="true"] .ground-rail[data-drawn="true"] {
+    animation: whiteboard-ink .42s ease both;
+  }
+
+  .bench[data-whiteboard="true"] .link[data-drawn="true"] {
+    animation: whiteboard-line .42s ease both;
+  }
+
+  @keyframes whiteboard-ink {
+    from { opacity: 0; clip-path: inset(0 0 100% 0); }
+    to { opacity: 1; clip-path: inset(0); }
+  }
+
+  @keyframes whiteboard-line {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+  }
 
   .bench-head {
     display: flex;
@@ -805,6 +866,7 @@
     </div>
     <div class="masthead-actions">
       <button class="ghost" id="themeToggle" type="button" aria-label="切换明暗主题">深色</button>
+      <button class="ghost" id="whiteboardToggle" type="button" aria-pressed="false">白板讲解</button>
       <button class="ghost" id="resetButton" type="button">重置</button>
     </div>
   </header>
@@ -844,25 +906,25 @@
     </div>
 
     <div class="power-path" id="powerPath">
-      <div class="node" data-node="usb">
+      <div class="node" data-node="usb" data-draw="0">
         <span class="node-kicker">J1</span>
         <strong>USB-C</strong>
         <small>5 V 输入</small>
       </div>
-      <div class="link" data-link="usbFuse" aria-hidden="true"></div>
-      <div class="node" data-node="fuse">
+      <div class="link" data-link="usbFuse" data-draw="2" aria-hidden="true"></div>
+      <div class="node" data-node="fuse" data-draw="0">
         <span class="node-kicker">F1</span>
         <strong>保险丝</strong>
         <small>自恢复</small>
       </div>
-      <div class="link" data-link="fuseLdo" aria-hidden="true"></div>
-      <div class="node" data-node="ldo">
+      <div class="link" data-link="fuseLdo" data-draw="3" aria-hidden="true"></div>
+      <div class="node" data-node="ldo" data-draw="1">
         <span class="node-kicker">U2</span>
         <strong>3.3 V LDO</strong>
         <small>稳压输出</small>
       </div>
-      <div class="link" data-link="ldoMcu" aria-hidden="true"></div>
-      <div class="node" data-node="mcu">
+      <div class="link" data-link="ldoMcu" data-draw="4" aria-hidden="true"></div>
+      <div class="node" data-node="mcu" data-draw="4">
         <span class="node-kicker">U1</span>
         <strong>ATtiny85</strong>
         <small>负载</small>
@@ -870,18 +932,18 @@
     </div>
 
     <div class="testpoints" id="testpoints">
-      <div class="testpoint" data-tp="vbus">
+      <div class="testpoint" data-tp="vbus" data-draw="0">
         <span>TP1</span><strong>VBUS</strong><em data-tp-reading="vbus">待测</em>
       </div>
-      <div class="testpoint" data-tp="plus5">
+      <div class="testpoint" data-tp="plus5" data-draw="0">
         <span>TP2</span><strong>+5V</strong><em data-tp-reading="plus5">待测</em>
       </div>
-      <div class="testpoint" data-tp="plus3v3">
+      <div class="testpoint" data-tp="plus3v3" data-draw="0">
         <span>TP3</span><strong>+3V3</strong><em data-tp-reading="plus3v3">待测</em>
       </div>
     </div>
 
-    <div class="ground-rail">
+    <div class="ground-rail" data-draw="0">
       <span>GND</span><i aria-hidden="true"></i><small>所有测量以 GND 为参考</small>
     </div>
   </section>
@@ -954,7 +1016,7 @@
     </section>
     <section class="about">
       <p class="kicker">About</p>
-      <p>离线单文件，无外部脚本、字体或 CDN。交互结构参考 <a href="https://github.com/Aaryan1524/Visualize">Visualize</a>（MIT）的二维触觉场景与单一状态源做法，不包含其运行器、语音模型或生成代码。对应正文：<a href="../../第三部分-制造篇/12-焊接调试与返修.md">第 12 章“焊接、调试与返修”</a>。</p>
+      <p>离线单文件，无外部脚本、字体或 CDN。交互结构参考 <a href="https://github.com/Aaryan1524/Visualize">Visualize</a>（MIT）的二维触觉场景与单一状态源做法，不包含其运行器、语音模型或生成代码。白板讲解的叙事揭示原则参考 <a href="https://github.com/geeklee/srt-whiteboard-animation">srt-whiteboard-animation</a>（MIT），不包含其渲染器或素材。对应正文：<a href="../../第三部分-制造篇/12-焊接调试与返修.md">第 12 章“焊接、调试与返修”</a>。</p>
     </section>
   </footer>
 </main>
@@ -1089,7 +1151,8 @@
     revealed: false,
     outcomes: Array(STEPS.length).fill("pending"),
     message: "",
-    tone: ""
+    tone: "",
+    whiteboard: false
   };
 
   const els = {
@@ -1116,13 +1179,15 @@
     completion: document.getElementById("completion"),
     themeToggle: document.getElementById("themeToggle"),
     resetButton: document.getElementById("resetButton"),
+    whiteboardToggle: document.getElementById("whiteboardToggle"),
     scenarioSelect: document.getElementById("scenarioSelect"),
     limitSelect: document.getElementById("limitSelect"),
     stepKeys: Array.from(document.querySelectorAll("[data-step]")),
     predictionButtons: Array.from(document.querySelectorAll("[data-predict]")),
     nodes: Array.from(document.querySelectorAll("[data-node]")),
     links: Array.from(document.querySelectorAll("[data-link]")),
-    testpointReadings: Array.from(document.querySelectorAll("[data-tp-reading]"))
+    testpointReadings: Array.from(document.querySelectorAll("[data-tp-reading]")),
+    drawables: Array.from(document.querySelectorAll("[data-draw]"))
   };
 
   function simModel(input = {}) {
@@ -1358,6 +1423,12 @@
     };
   }
 
+  function toggleWhiteboard() {
+    state.whiteboard = !state.whiteboard;
+    render();
+    return state.whiteboard;
+  }
+
   function render() {
     const sim = currentSim();
     const step = STEPS[state.step];
@@ -1367,6 +1438,13 @@
     els.bench.dataset.active = sim.active;
     els.bench.dataset.probe = sim.probe;
     els.bench.dataset.powered = String(sim.powered);
+    els.bench.dataset.whiteboard = String(state.whiteboard);
+    els.whiteboardToggle.setAttribute("aria-pressed", String(state.whiteboard));
+    els.whiteboardToggle.textContent = state.whiteboard ? "退出白板" : "白板讲解";
+    els.drawables.forEach((element) => {
+      const stage = Number(element.dataset.draw);
+      element.dataset.drawn = String(!state.whiteboard || stage <= state.step);
+    });
     els.powerLabel.textContent = sim.powered ? "已上电" : "未上电";
 
     els.nodes.forEach((node) => {
@@ -1482,6 +1560,8 @@
     els.themeToggle.textContent = dark ? "浅色" : "深色";
   });
 
+  els.whiteboardToggle.addEventListener("click", toggleWhiteboard);
+
   els.stepKeys.forEach((button) => {
     button.addEventListener("click", () => goToStep(Number(button.dataset.step)));
   });
@@ -1565,7 +1645,7 @@
   }
 
   window.__powerup = Object.freeze({
-    version: "1.0.0",
+    version: "1.1.0",
     steps: STEPS.map((step) => step.id),
     scenarios: Object.keys(SCENARIOS),
     simModel,
@@ -1579,6 +1659,7 @@
       verified: state.verified,
       revealed: state.revealed,
       outcomes: state.outcomes.slice(),
+      whiteboard: state.whiteboard,
       sim: currentSim()
     }),
     setScenario,
@@ -1588,6 +1669,7 @@
     previousStep,
     selectPrediction,
     verify: verifyPrediction,
+    toggleWhiteboard,
     reset: () => {
       els.scenarioSelect.value = "normal";
       els.limitSelect.value = "100";

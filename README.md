@@ -17,7 +17,7 @@ PYTHONPATH=. python -m yuyu_book --mermaid source
 PYTHONPATH=. python -m yuyu_book --mermaid source --pdf
 
 # 构建 EPUB（需要 Pandoc）
-pandoc dist/kicad-book-zh.html -o dist/kicad-book-zh.epub --toc
+pandoc dist/kicad-book-zh.html -o dist/kicad-book-zh.epub --toc --toc-depth=2 --split-level=1 --lua-filter=epub.lua --css=epub.css --metadata title='KiCad 从原理到制板' --metadata author='KKiCad 教学组' --metadata lang=zh-CN
 
 # 内容检查
 python ../tools/check_book.py
@@ -78,8 +78,8 @@ python ../tools/check_book.py
 
 - HTML：`yuyu-book/dist/kicad-book-zh.html`（约 6.7MB，单文件可离线阅读）；
 - PDF：发布版 209 页，约 26.4MB，25 个书签，见 [Releases](https://github.com/zhuguang-ZFG/kicad-book-zh/releases/latest)；当前开发构建 211 页、约 15.0MB、228 个书签（新增 203 个小节入口），本地重建输出为 `yuyu-book/dist/kicad-book-zh.pdf`；
-- EPUB：`yuyu-book/dist/kicad-book-zh.epub`（约 4.3MB，由 Pandoc 从单文件 HTML 转换）；
-- 交互附件：[第 12 章首次上电练习](docs/interactive/ch12-first-power-up.html)，离线单文件，书外可选练习，不进入 PDF；
+- EPUB：`yuyu-book/dist/kicad-book-zh.epub`（约 4.4MB，由 Pandoc 从单文件 HTML 转换）；
+- 交互附件：[第 12 章首次上电练习](docs/interactive/ch12-first-power-up.html)，离线单文件，含按教学顺序逐步绘制的白板讲解模式，书外可选练习，不进入 PDF；
 - 插图：`yuyu-book/illustrations/`，包含可独立引用的 SVG 与已署名的实物照片；官方截图在 `yuyu-book/screenshots/`；
 - 案例：`usb_breath_led` 为书中教学案例，不随书附带工程文件。
 
