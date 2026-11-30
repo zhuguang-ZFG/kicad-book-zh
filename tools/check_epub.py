@@ -57,7 +57,9 @@ def epub_problems(epub: Path) -> list[str]:
                 )
                 if target not in names:
                     problems.append(f"{source}: {href}: missing file")
-                elif parsed.fragment and not documents[target].find(id=parsed.fragment):
+                # Fragments inside non-XHTML assets (e.g. SVG) are skipped.
+                elif (target in documents and parsed.fragment
+                      and not documents[target].find(id=parsed.fragment)):
                     problems.append(f"{source}: {href}: missing fragment")
     if problems:
         return problems
