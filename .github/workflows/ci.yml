@@ -55,9 +55,18 @@ jobs:
           PYTHONPATH: .
         run: python -m yuyu_book --mermaid source --pdf
 
+      - name: Build EPUB
+        working-directory: yuyu-book
+        run: |
+          pandoc dist/kicad-book-zh.html -o dist/kicad-book-zh.epub \
+            --toc --toc-depth=2 --split-level=1 --lua-filter=epub.lua \
+            --css=epub.css --metadata title='KiCad 从原理到制板' \
+            --metadata author='KKiCad 教学组' --metadata lang=zh-CN
+
       - name: Run content and build checks
         run: |
           python tools/check_book.py
+          python tools/check_epub.py
           python tools/test_pdf_layout.py
           cd yuyu-book
           PYTHONPATH=. python -m yuyu_book --check --mermaid source
@@ -70,5 +79,6 @@ jobs:
           path: |
             yuyu-book/dist/kicad-book-zh.html
             yuyu-book/dist/kicad-book-zh.pdf
+            yuyu-book/dist/kicad-book-zh.epub
           if-no-files-found: warn
           retention-days: 7

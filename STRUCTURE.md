@@ -35,6 +35,7 @@ tools/                       # 开发脚本
 ├── make_plates.py           # 生成篇题与封面
 ├── make_figures.py          # 生成正文插图
 ├── check_book.py            # 内容事实检查（含信号完整性数字反算）
+├── check_epub.py            # 构建后 EPUB 包结构与内部链接检查
 ├── test_claims.py           # 声明措辞回归测试
 ├── test_usb_diagnostics.py  # USB 诊断措辞回归测试
 ├── test_book_metadata.py    # HTML 元数据与图号回归测试
@@ -72,6 +73,7 @@ STRUCTURE.md                 # 本文件
    - `python tools/test_epub_css.py`（需 Playwright Chromium）
    - `python tools/test_epub_filter.py`（需 pandoc、bs4 与 lxml）
    - `python tools/check_book.py`
+   - `python tools/check_epub.py`（先构建 EPUB）
    - `python tools/test_pdf_layout.py`（先构建 PDF）
    - `cd yuyu-book && PYTHONPATH=. python -m yuyu_book --check --mermaid source`
 5. 版本更新时更新 `manifest.json` 中的日期和版本号。
