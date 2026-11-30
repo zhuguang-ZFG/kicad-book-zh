@@ -119,7 +119,7 @@
       "reveal": {
         "direction": "left_to_right",
         "startMs": 8500,
-        "durationMs": 4400,
+        "durationMs": 1700,
         "maskPaddingPx": 16,
         "protectedRegions": []
       },
@@ -131,6 +131,134 @@
         "end": [
           1129,
           205
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "usb",
+      "label": "USB-C 输入",
+      "sequence": 5,
+      "narrativeRole": "补齐电源起点",
+      "subtitle": "记住顺序：先查短路，再限流，最后按 VBUS、+5V、+3V3 逐级确认。",
+      "type": "structure",
+      "region": {
+        "x": 211,
+        "y": 79,
+        "width": 277,
+        "height": 224
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 10300,
+        "durationMs": 700,
+        "maskPaddingPx": 16,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          234,
+          191
+        ],
+        "end": [
+          464,
+          191
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "fuse",
+      "label": "保险丝 F1",
+      "sequence": 6,
+      "narrativeRole": "补齐路径",
+      "subtitle": "记住顺序：先查短路，再限流，最后按 VBUS、+5V、+3V3 逐级确认。",
+      "type": "object",
+      "region": {
+        "x": 565,
+        "y": 144,
+        "width": 183,
+        "height": 124
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 11000,
+        "durationMs": 700,
+        "maskPaddingPx": 16,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          588,
+          205
+        ],
+        "end": [
+          724,
+          205
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "gnd",
+      "label": "GND 回路",
+      "sequence": 7,
+      "narrativeRole": "补齐参考",
+      "subtitle": "记住顺序：先查短路，再限流，最后按 VBUS、+5V、+3V3 逐级确认。",
+      "type": "structure",
+      "region": {
+        "x": 258,
+        "y": 439,
+        "width": 1180,
+        "height": 159
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 11700,
+        "durationMs": 700,
+        "maskPaddingPx": 16,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          281,
+          518
+        ],
+        "end": [
+          1414,
+          518
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "meter",
+      "label": "万用表",
+      "sequence": 8,
+      "narrativeRole": "补齐工具",
+      "subtitle": "记住顺序：先查短路，再限流，最后按 VBUS、+5V、+3V3 逐级确认。",
+      "type": "object",
+      "region": {
+        "x": 234,
+        "y": 586,
+        "width": 431,
+        "height": 289
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 12400,
+        "durationMs": 700,
+        "maskPaddingPx": 16,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          258,
+          730
+        ],
+        "end": [
+          641,
+          730
         ],
         "easing": "easeInOut"
       }

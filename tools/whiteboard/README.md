@@ -17,8 +17,7 @@ tools/whiteboard/
 └── build.py                              # 校验 / 逐幕渲染 / 合并
 ```
 
-线稿不含任何文字、数字或标签；颜色只保留三个测点的红、橙、蓝概念点缀。成片用
-`--bare-tip`，不叠加带第三方作者标识的手部素材。
+线稿不含任何文字、数字或标签；颜色只保留三个测点的红、橙、蓝概念点缀。成片使用项目自制的手部素材，笔杆标识为“小电讲电路”；上游手部素材为 MIT，已替换笔杆文字，不保留第三方作者标识。
 
 ## 命令
 
@@ -31,9 +30,13 @@ python tools/whiteboard/build.py --check
 WHITEBOARD_SKILL=/path/to/srt-whiteboard-animation \
   python tools/whiteboard/build.py --render
 
+
 # 默认输出
 # yuyu-book/dist/ch12-whiteboard.mp4
 ```
+
+输出是按三幕时长的静默视觉预览：`merge_scenes.py` 只拼接各幕，不保留 SRT 的全局
+前后间隙；若要做逐字幕同步的旁白/字幕成片，需另配音频时间轴。
 
 上游仓库默认用自带 `.venv`；若已执行过 `scripts/prepare_env.py`，`build.py` 会优先使用它。
 没有 `.venv` 时退回当前解释器，因此当前 Python 需要能 `import cv2, av`。

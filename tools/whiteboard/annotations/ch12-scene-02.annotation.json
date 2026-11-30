@@ -215,7 +215,7 @@
       "reveal": {
         "direction": "left_to_right",
         "startMs": 20100,
-        "durationMs": 6000,
+        "durationMs": 3500,
         "maskPaddingPx": 16,
         "protectedRegions": []
       },
@@ -227,6 +227,70 @@
         "end": [
           1105,
           205
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "mcu",
+      "label": "ATtiny85",
+      "sequence": 8,
+      "narrativeRole": "负载端",
+      "subtitle": "三路都合格，才进入 ISP 读签名和烧录。",
+      "type": "object",
+      "region": {
+        "x": 1113,
+        "y": 85,
+        "width": 324,
+        "height": 242
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 23700,
+        "durationMs": 1800,
+        "maskPaddingPx": 16,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1137,
+          205
+        ],
+        "end": [
+          1414,
+          205
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "gnd",
+      "label": "GND 回路",
+      "sequence": 9,
+      "narrativeRole": "共同参考",
+      "subtitle": "三路都合格，才进入 ISP 读签名和烧录。",
+      "type": "structure",
+      "region": {
+        "x": 258,
+        "y": 439,
+        "width": 1180,
+        "height": 159
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 25600,
+        "durationMs": 1400,
+        "maskPaddingPx": 16,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          281,
+          518
+        ],
+        "end": [
+          1414,
+          518
         ],
         "easing": "easeInOut"
       }

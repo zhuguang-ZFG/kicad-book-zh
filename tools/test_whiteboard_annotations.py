@@ -37,6 +37,9 @@ def main() -> int:
     assert png[:8] == b"\x89PNG\r\n\x1a\n"
     assert (int.from_bytes(png[16:20], "big"), int.from_bytes(png[20:24], "big")) == (1672, 941)
     assert "<text" not in (WB / "art" / "ch12-diagram.svg").read_text(encoding="utf-8")
+    hand = (WB / "art" / "drawing-hand.png").read_bytes()
+    assert hand[:8] == b"\x89PNG\r\n\x1a\n"
+    assert (int.from_bytes(hand[16:20], "big"), int.from_bytes(hand[20:24], "big")) == (1069, 1472)
     print("WHITEBOARD ANNOTATIONS OK")
     return 0
 

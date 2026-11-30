@@ -103,7 +103,7 @@ def render(out: Path) -> None:
         subprocess.run(
             [
                 str(python), str(renderer), str(HERE / "art" / "ch12-diagram.png"),
-                str(path), str(part), "--bare-tip", "--ink-path", "skeleton", "--cap-long-edge", "1920", "--fps", "30",
+                str(path), str(part), str(HERE / "art" / "drawing-hand.png"), "--ink-path", "skeleton", "--cap-long-edge", "1920", "--fps", "30",
             ],
             check=True,
         )
