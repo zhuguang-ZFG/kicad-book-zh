@@ -46,6 +46,7 @@ jobs:
           python tools/test_si_numbers.py
           python tools/test_interactive_whiteboard.py
           python tools/test_whiteboard_annotations.py
+          python tools/test_whiteboard_timeline.py
           python tools/test_interactive_3d.py
           python tools/test_epub_css.py
           python tools/test_epub_filter.py
