@@ -9,6 +9,7 @@
 - 分区：科技数码
 - 声明：含AI生成内容
 - 封面：4:3 安全区版本
+- 简介：含 `00:00–01:08` 章节时间点
 - 投稿母版：`yuyu-book/dist/ch12-bilibili-master.mp4`（本地文件，`dist/` 不入库）
 - 发布信息：`yuyu-book/dist/ch12-bilibili.md`（本地文件，`dist/` 不入库）
 - 说明：`yuyu-book/dist/` 被 `.gitignore` 忽略；本文件是可跟踪的发布索引。
