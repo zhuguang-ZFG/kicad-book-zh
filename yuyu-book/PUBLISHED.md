@@ -4,6 +4,8 @@
 |---|---|---|---|---|
 | 第 12 章 | 首板上电：5 步电压检查，少一步可能烧片｜KiCad 10 第 12 章 | [BV1jN1vzdE2z](https://www.bilibili.com/video/BV1jN1vzdE2z/) | 2026-12-01 18:20:04 | 已发布 |
 
+- 合集：[KiCad 10 从入门到精通](https://space.bilibili.com/409227896/channel/collectiondetail?sid=9701113)（ID `9701113`，当前 1 集）
+
 ## 第 12 章详情
 
 - 分区：科技数码
