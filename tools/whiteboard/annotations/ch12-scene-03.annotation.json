@@ -23,7 +23,7 @@
       "reveal": {
         "direction": "left_to_right",
         "startMs": 0,
-        "durationMs": 2800,
+        "durationMs": 1500,
         "maskPaddingPx": 16,
         "protectedRegions": []
       },
@@ -54,8 +54,8 @@
       },
       "reveal": {
         "direction": "top_to_bottom",
-        "startMs": 2900,
-        "durationMs": 2600,
+        "startMs": 1600,
+        "durationMs": 1500,
         "maskPaddingPx": 16,
         "protectedRegions": []
       },
@@ -86,8 +86,8 @@
       },
       "reveal": {
         "direction": "left_to_right",
-        "startMs": 5600,
-        "durationMs": 2800,
+        "startMs": 3200,
+        "durationMs": 1500,
         "maskPaddingPx": 16,
         "protectedRegions": []
       },
@@ -118,8 +118,8 @@
       },
       "reveal": {
         "direction": "left_to_right",
-        "startMs": 8500,
-        "durationMs": 1700,
+        "startMs": 4800,
+        "durationMs": 1500,
         "maskPaddingPx": 16,
         "protectedRegions": []
       },
@@ -150,8 +150,8 @@
       },
       "reveal": {
         "direction": "left_to_right",
-        "startMs": 10300,
-        "durationMs": 700,
+        "startMs": 6400,
+        "durationMs": 900,
         "maskPaddingPx": 16,
         "protectedRegions": []
       },
@@ -182,8 +182,8 @@
       },
       "reveal": {
         "direction": "left_to_right",
-        "startMs": 11000,
-        "durationMs": 700,
+        "startMs": 7400,
+        "durationMs": 900,
         "maskPaddingPx": 16,
         "protectedRegions": []
       },
@@ -214,8 +214,8 @@
       },
       "reveal": {
         "direction": "left_to_right",
-        "startMs": 11700,
-        "durationMs": 700,
+        "startMs": 8400,
+        "durationMs": 900,
         "maskPaddingPx": 16,
         "protectedRegions": []
       },
@@ -246,8 +246,8 @@
       },
       "reveal": {
         "direction": "left_to_right",
-        "startMs": 12400,
-        "durationMs": 700,
+        "startMs": 9400,
+        "durationMs": 900,
         "maskPaddingPx": 16,
         "protectedRegions": []
       },

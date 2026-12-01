@@ -54,6 +54,7 @@ tools/                       # 开发脚本
     ├── scenes.json          # 3 幕分镜与时长
     ├── build.py             # 校验、逐幕渲染、合并
     ├── assemble.py          # 纸面补间、字幕烧录、旁白混音
+    ├── package.py           # 片头/片尾、章节 HUD、单遍封装成片
     ├── art/                 # 无文字线稿 SVG/PNG
     └── annotations/         # 区域、顺序、时序与字幕关联
 
