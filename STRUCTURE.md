@@ -50,7 +50,8 @@ tools/                       # 开发脚本
 ├── test_interactive_whiteboard.py  # 第 12 章白板讲解回归（步骤顺序与测点揭示）
 ├── test_whiteboard_annotations.py  # SRT 白板标注回归（区域/顺序/字幕/时序）
 ├── test_whiteboard_timeline.py     # 旁白成片时间轴回归（补间/字幕/总长）
-└── whiteboard/              # 第 12 章 SRT 白板动画素材与构建脚本
+└── whiteboard/              # 第 1–12 章视频素材与构建脚本
+    ├── ch01_episode.py … ch11_episode.py  # 第 1–11 章旁白成片与投稿封面
     ├── ch12.srt             # 12 条字幕
     ├── scenes.json          # 3 幕分镜与时长
     ├── build.py             # 校验、逐幕渲染、合并
@@ -71,7 +72,7 @@ STRUCTURE.md                 # 本文件
 
 1. 章节内容变更必须同时更新事实检查脚本中的对应规则；
 2. 新插图必须符合 SVG 安全契约（无 `<script>`/`<style>`/`id`/`href`/`url()`，全用 `currentColor`），单文件小于 24KB；
-3. 所有工具必须用 Python 3.12+ 标准库（除 playwright/pymupdf 等构建依赖）；
+3. 所有工具必须用 Python 3.12+ 标准库（除 playwright、pymupdf、numpy、Pillow 与 edge-tts 等视频/构建依赖）；
 4. 提交前必须通过以下检查：
    - `python tools/test_claims.py`
    - `python tools/test_usb_diagnostics.py`
