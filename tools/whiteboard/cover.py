@@ -16,7 +16,9 @@ BLUE = (9, 83, 180)
 MUTED = (104, 98, 82)
 FONT_BOLD = Path("C:/Windows/Fonts/msyhbd.ttc")
 FONT_REG = Path("C:/Windows/Fonts/msyh.ttc")
-DEFAULT_OUT = Path("yuyu-book/dist/ch12-bilibili-cover.png")
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+DEFAULT_OUT = ROOT / "yuyu-book" / "dist" / "ch12-bilibili-cover.png"
 
 
 def font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont:

@@ -17,13 +17,15 @@ SR = 48000
 BPM = 72.0
 BEAT = 60.0 / BPM
 BAR = 4.0 * BEAT
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
 CHORDS = (
     (65.41, (130.81, 164.81, 196.00, 246.94)),  # Cmaj7
     (55.00, (110.00, 130.81, 164.81, 196.00)),  # Am7
     (43.65, (87.31, 110.00, 130.81, 164.81)),   # Fmaj7
     (49.00, (98.00, 123.47, 146.83, 196.00)),   # G6
 )
-DEFAULT_OUT = Path(".tmp/bili/background.wav")
+DEFAULT_OUT = ROOT / ".tmp" / "bili" / "background.wav"
 
 
 def lowpass(x: np.ndarray, fc: float) -> np.ndarray:
@@ -54,6 +56,8 @@ def main() -> None:
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     parser.add_argument("--duration", type=float, default=81.1)
     args = parser.parse_args()
+    if args.duration <= 0:
+        parser.error("--duration must be positive")
 
     rng = np.random.default_rng(12)
     n = int(args.duration * SR)
@@ -132,9 +136,9 @@ def main() -> None:
     chime(68.10, 660.0, 0.035)
     whoosh(2.45, 0.10)
 
-    # Intro/outro fades and peak safety.
-    fi = int(1.6 * SR)
-    fo = int(4.0 * SR)
+    # Intro/outro fades and peak safety. Keep both fades within short renders.
+    fi = min(int(1.6 * SR), n)
+    fo = min(int(4.0 * SR), n)
     mix[:fi] *= np.linspace(0.0, 1.0, fi)[:, None]
     mix[-fo:] *= np.linspace(1.0, 0.0, fo)[:, None]
     peak = float(np.max(np.abs(mix)))

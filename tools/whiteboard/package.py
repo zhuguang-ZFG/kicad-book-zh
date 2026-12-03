@@ -34,7 +34,7 @@ from assemble import (
     timeline,
 )
 
-DEFAULT_SCENES = ROOT / ".tmp" / "wb-skill" / "art" / "whiteboard-scenes"
+DEFAULT_SCENES = ROOT / "yuyu-book" / "dist" / "whiteboard-scenes"  # build.py default --out parent
 DEFAULT_AUDIO = ROOT / ".tmp" / "bili" / "narration.wav"
 DEFAULT_OUT = ROOT / "yuyu-book" / "dist" / "ch12-whiteboard-final.mp4"
 TITLE_S = 2.5

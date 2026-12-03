@@ -23,7 +23,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-DEFAULT_SCENES = ROOT / ".tmp" / "wb-skill" / "art" / "whiteboard-scenes"
+DEFAULT_SCENES = ROOT / "yuyu-book" / "dist" / "whiteboard-scenes"  # build.py default --out parent
 DEFAULT_AUDIO = ROOT / ".tmp" / "bili" / "narration.wav"
 DEFAULT_OUT = ROOT / "yuyu-book" / "dist" / "ch12-whiteboard-narrated.mp4"
 PAPER = "0xF5EBD7"

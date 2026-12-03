@@ -10,13 +10,17 @@
 ```text
 tools/whiteboard/
 ├── ch12.srt                              # 与 B 站成片一致的 12 条字幕
-├── scenes.json                           # parse_srt.py 生成的 3 幕分镜
+├── scenes.json                           # 与 ch12.srt 对齐的 3 幕分镜
 ├── art/ch12-diagram.svg                  # 无文字线稿源文件
 ├── art/ch12-diagram.png                  # 1672×941 渲染底图
+├── art/drawing-hand.png                  # 手部素材（基于上游 MIT 素材修改）
+├── art/THIRD_PARTY_NOTICES.md            # 版权与许可全文
 ├── annotations/ch12-scene-0*.json        # 区域、顺序、时序、字幕关联
 ├── build.py                              # 校验 / 逐幕渲染 / 合并
 ├── assemble.py                           # 纸面补间 + 字幕 + 标号/公式 + 旁白 + 响度
-└── package.py                            # 片头/片尾 + HUD 单遍封装成片
+├── package.py                            # 片头/片尾 + HUD 单遍封装成片
+├── cover.py                              # 16:9 / 4:3 投稿封面
+└── music.py                              # 原创合成 BGM
 ```
 
 线稿不含任何文字、数字或标签；颜色只保留三个测点的红、橙、蓝概念点缀。成片使用的手部素材基于上游 MIT 素材修改：笔杆标识替换为“小电讲电路”，保留原始透明通道与手部姿态。完整版权与许可文本见 `art/THIRD_PARTY_NOTICES.md`。
@@ -44,17 +48,23 @@ WHITEBOARD_SKILL=/path/to/srt-whiteboard-animation \
 # yuyu-book/dist/ch12-whiteboard.mp4
 
 # 带片头/片尾的发布版：单遍编码，字幕只烧录一次并整体后移 2.5 秒
-python tools/whiteboard/package.py --check
+python tools/whiteboard/package.py --check --audio /path/to/narration.wav
 python tools/whiteboard/package.py --render \
   --audio /path/to/narration.wav \
   --out yuyu-book/dist/ch12-whiteboard-final.mp4
 
 # 单独输出不带片头片尾的旁白版（仍是有效中间产物）
-python tools/whiteboard/assemble.py --check
+python tools/whiteboard/assemble.py --check --audio /path/to/narration.wav
 python tools/whiteboard/assemble.py --render \
   --audio /path/to/narration.wav \
   --out yuyu-book/dist/ch12-whiteboard-narrated.mp4
 ```
+
+`build.py` 默认把三幕片段写到 `yuyu-book/dist/whiteboard-scenes/`，`assemble.py` 与
+`package.py` 默认也从这里读取。若 `build.py` 用了自定义 `--out`，片段会写到该输出的同级
+`whiteboard-scenes/`，此时给 `assemble.py`/`package.py` 传 `--scenes <该目录>`。
+
+两条 `--check` 都会读取 3 个场景片段和旁白 WAV 来核对时间轴；两者缺一都会报错。
 
 `build.py` 只产出按幕时长的静默视觉预览；`assemble.py` 恢复 SRT 的全局前后间隙、
 烧录底部字幕、电气标号和公式卡，并把旁白归一化到 -16 LUFS；`package.py` 直接由静默分镜和旁白一次性

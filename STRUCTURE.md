@@ -27,6 +27,7 @@ yuyu-book/                   # yuyu-book 构建器
 ├── requirements.txt         # 构建与 PDF 依赖
 ├── illustrations/           # 手绘 SVG、实物照片与许可说明
 ├── screenshots/             # KiCad 10 官方界面截图与来源表（CC BY 3.0 / GPLv3+）
+├── PUBLISHED.md             # B 站视频发布索引与逐章核实记录
 └── dist/                    # 构建产物，不提交
 
 tools/                       # 开发脚本
