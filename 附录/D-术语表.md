@@ -16,7 +16,7 @@
 | 布线 | routing | 用铜线连接网络 |
 | 参考面 | reference plane | 信号回流所依赖的完整铜面（地/电源） |
 | 残桩 | via stub | 多层板中信号未经过的那段过孔孔壁；会带来附加电容，高速链路需评估或背钻 |
-| 测试点 | test point | 为探针、夹具或飞线预留的裸铜/焊盘位置，便于测量与调试 |
+| 测试点 | test point | 为探针、夹具或飞线预留的探测接触位置，如焊盘或连接器 |
 | 层叠 | stackup | 铜箔/介质/芯板的排列与厚度 |
 | 差分对 | differential pair | 两根一起传输差分信号的线 |
 | 插件 | plugin / add-on | 扩展 KiCad 功能的程序 |
@@ -107,7 +107,7 @@
 | EMI | electromagnetic interference | 电磁干扰 |
 | ENIG | electroless nickel immersion gold | 沉金表面处理 |
 | ERC | electrical rules check | 电气规则检查 |
-| ESD | electrostatic discharge | 静电放电；插拔或人体接触在接口上产生的高压瞬态，需要 TVS 与低阻泄放路径 |
+| ESD | electrostatic discharge | 静电放电；插拔或人体接触在接口上产生的高压瞬态，防护按暴露与认证要求确定 |
 | ESR | equivalent series resistance | 等效串联电阻 |
 | F.Cu | front copper | 顶层铜 |
 | F.Fab | front fabrication | 顶层装配图 |
