@@ -10,15 +10,27 @@
 ```text
 tools/whiteboard/
 ├── ch12.srt                              # 与 B 站成片一致的 12 条字幕
-├── scenes.json                           # parse_srt.py 生成的 3 幕分镜
+├── scenes.json                           # 与 ch12.srt 对齐的 3 幕分镜
 ├── art/ch12-diagram.svg                  # 无文字线稿源文件
 ├── art/ch12-diagram.png                  # 1672×941 渲染底图
+├── art/drawing-hand.png                  # 手部素材（基于上游 MIT 素材修改）
+├── art/THIRD_PARTY_NOTICES.md            # 版权与许可全文
 ├── annotations/ch12-scene-0*.json        # 区域、顺序、时序、字幕关联
 ├── build.py                              # 校验 / 逐幕渲染 / 合并
-└── assemble.py                           # 纸面补间 + 字幕 + 旁白 + 响度
+├── assemble.py                           # 纸面补间 + 字幕 + 标号/公式 + 旁白 + 响度
+├── package.py                            # 片头/片尾 + HUD 单遍封装成片
+├── cover.py                              # 16:9 / 4:3 投稿封面
+└── music.py                              # 原创合成 BGM
 ```
 
 线稿不含任何文字、数字或标签；颜色只保留三个测点的红、橙、蓝概念点缀。成片使用的手部素材基于上游 MIT 素材修改：笔杆标识替换为“小电讲电路”，保留原始透明通道与手部姿态。完整版权与许可文本见 `art/THIRD_PARTY_NOTICES.md`。
+
+成片字幕按语义给关键词着色（橙色＝当前步骤/测点，红色＝危险，绿色＝合格），
+左侧五步导轨随旁白推进，测点标注、电流脉冲和实测读数面板叠在视频上；线稿本身仍不含文字。
+片头用风险句做钩子，片尾给出“下一章”提示。动效节奏参考 Remotion
+`TransitionSeries` 文档，以及第三方整理的 3Blue1Brown / Veritasium conventions
+文档中的“同一时间只强调一个对象”原则；这是手法参考，不代表对具体创作者视频的复现，
+也没有留存提升的量化结论。
 
 ## 命令
 
@@ -35,15 +47,29 @@ WHITEBOARD_SKILL=/path/to/srt-whiteboard-animation \
 # 默认输出
 # yuyu-book/dist/ch12-whiteboard.mp4
 
-# 带旁白/字幕的发布版：按 SRT 全局起点补纸面停留 + 烧录字幕 + 混音
-python tools/whiteboard/assemble.py --check
+# 带片头/片尾的发布版：单遍编码，字幕只烧录一次并整体后移 2.5 秒
+python tools/whiteboard/package.py --check --audio /path/to/narration.wav
+python tools/whiteboard/package.py --render \
+  --audio /path/to/narration.wav \
+  --out yuyu-book/dist/ch12-whiteboard-final.mp4
+
+# 单独输出不带片头片尾的旁白版（仍是有效中间产物）
+python tools/whiteboard/assemble.py --check --audio /path/to/narration.wav
 python tools/whiteboard/assemble.py --render \
   --audio /path/to/narration.wav \
   --out yuyu-book/dist/ch12-whiteboard-narrated.mp4
 ```
 
-`build.py` 只产出按幕时长的静默视觉预览；`assemble.py` 负责恢复 SRT 的全局前后间隙、
-烧录底部字幕，并把旁白归一化到 -16 LUFS。
+`build.py` 默认把三幕片段写到 `yuyu-book/dist/whiteboard-scenes/`，`assemble.py` 与
+`package.py` 默认也从这里读取。若 `build.py` 用了自定义 `--out`，片段会写到该输出的同级
+`whiteboard-scenes/`，此时给 `assemble.py`/`package.py` 传 `--scenes <该目录>`。
+
+两条 `--check` 都会读取 3 个场景片段和旁白 WAV 来核对时间轴；两者缺一都会报错。
+
+`build.py` 只产出按幕时长的静默视觉预览；`assemble.py` 恢复 SRT 的全局前后间隙、
+烧录底部字幕、电气标号和公式卡，并把旁白归一化到 -16 LUFS；`package.py` 直接由静默分镜和旁白一次性
+合成片头（2.5 秒）、正文、片尾（3.0 秒），字幕整体后移 2.5 秒，因此不会在已烧录
+字幕的成片上重复叠加字幕。
 
 上游仓库默认用自带 `.venv`；若已执行过 `scripts/prepare_env.py`，`build.py` 会优先使用它。
 没有 `.venv` 时退回当前解释器，因此当前 Python 需要能 `import cv2, av`。
@@ -58,3 +84,28 @@ python tools/whiteboard/assemble.py --render \
 ## 许可
 
 上游 `srt-whiteboard-animation` 为 MIT；手部素材的完整版权与许可文本见 `art/THIRD_PARTY_NOTICES.md`。本目录的字幕来自本书，线稿与标注由本项目维护。
+
+## B 站投稿
+
+```bash
+# 封面：16:9 源图 + 4:3 安全区
+python tools/whiteboard/cover.py
+python tools/whiteboard/cover.py --ratio 4x3
+
+# 原创合成 BGM（本地生成，无第三方采样）
+python tools/whiteboard/music.py
+
+# 更高质量的投稿母版（默认仍是 CRF 18 / AAC 192k）
+python tools/whiteboard/package.py --render --crf 14 --aac 256k \
+  --music .tmp/bili/background.wav --music-gain -20 \
+  --audio .tmp/bili/narration.wav \
+  --out yuyu-book/dist/ch12-bilibili-master.mp4
+```
+
+BGM 从正文 0:02.5 进入，片头 2.5 秒留白；投稿标题、简介、章节时间点、标签和分区建议见
+`yuyu-book/dist/ch12-bilibili.md`。上传母版后由 B 站转码；不要直接拿 CRF 18 的预览成片当母版。
+
+场景纸面闪光和卡片扫光由 `assemble.py` 的 overlay ASS 生成，不需要额外的 ffmpeg 参数。
+
+已发布：<https://www.bilibili.com/video/BV1jN1vzdE2z/>（BVID `BV1jN1vzdE2z`）；
+发布索引见 `yuyu-book/PUBLISHED.md`。

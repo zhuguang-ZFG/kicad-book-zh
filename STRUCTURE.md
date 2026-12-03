@@ -27,6 +27,7 @@ yuyu-book/                   # yuyu-book 构建器
 ├── requirements.txt         # 构建与 PDF 依赖
 ├── illustrations/           # 手绘 SVG、实物照片与许可说明
 ├── screenshots/             # KiCad 10 官方界面截图与来源表（CC BY 3.0 / GPLv3+）
+├── PUBLISHED.md             # B 站视频发布索引与逐章核实记录
 └── dist/                    # 构建产物，不提交
 
 tools/                       # 开发脚本
@@ -54,6 +55,7 @@ tools/                       # 开发脚本
     ├── scenes.json          # 3 幕分镜与时长
     ├── build.py             # 校验、逐幕渲染、合并
     ├── assemble.py          # 纸面补间、字幕烧录、旁白混音
+    ├── package.py           # 片头/片尾、章节 HUD、单遍封装成片
     ├── art/                 # 无文字线稿 SVG/PNG
     └── annotations/         # 区域、顺序、时序与字幕关联
 

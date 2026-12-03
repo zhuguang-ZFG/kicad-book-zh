@@ -23,7 +23,7 @@
       "reveal": {
         "direction": "left_to_right",
         "startMs": 0,
-        "durationMs": 2800,
+        "durationMs": 2000,
         "maskPaddingPx": 16,
         "protectedRegions": []
       },
@@ -54,8 +54,8 @@
       },
       "reveal": {
         "direction": "top_to_bottom",
-        "startMs": 2900,
-        "durationMs": 2600,
+        "startMs": 2100,
+        "durationMs": 1800,
         "maskPaddingPx": 16,
         "protectedRegions": []
       },
@@ -86,8 +86,8 @@
       },
       "reveal": {
         "direction": "left_to_right",
-        "startMs": 5600,
-        "durationMs": 2400,
+        "startMs": 4000,
+        "durationMs": 1800,
         "maskPaddingPx": 16,
         "protectedRegions": []
       },
@@ -118,8 +118,8 @@
       },
       "reveal": {
         "direction": "top_to_bottom",
-        "startMs": 8100,
-        "durationMs": 2400,
+        "startMs": 5900,
+        "durationMs": 1800,
         "maskPaddingPx": 16,
         "protectedRegions": []
       },
@@ -150,8 +150,8 @@
       },
       "reveal": {
         "direction": "left_to_right",
-        "startMs": 10600,
-        "durationMs": 2900,
+        "startMs": 7800,
+        "durationMs": 2000,
         "maskPaddingPx": 16,
         "protectedRegions": []
       },
@@ -182,8 +182,8 @@
       },
       "reveal": {
         "direction": "top_to_bottom",
-        "startMs": 13600,
-        "durationMs": 2400,
+        "startMs": 9900,
+        "durationMs": 1800,
         "maskPaddingPx": 16,
         "protectedRegions": []
       },
@@ -214,8 +214,8 @@
       },
       "reveal": {
         "direction": "left_to_right",
-        "startMs": 16100,
-        "durationMs": 2900,
+        "startMs": 11800,
+        "durationMs": 2000,
         "maskPaddingPx": 16,
         "protectedRegions": []
       },
@@ -246,8 +246,8 @@
       },
       "reveal": {
         "direction": "left_to_right",
-        "startMs": 19100,
-        "durationMs": 2800,
+        "startMs": 13900,
+        "durationMs": 2000,
         "maskPaddingPx": 16,
         "protectedRegions": []
       },
@@ -278,8 +278,8 @@
       },
       "reveal": {
         "direction": "left_to_right",
-        "startMs": 22000,
-        "durationMs": 3500,
+        "startMs": 16000,
+        "durationMs": 2500,
         "maskPaddingPx": 16,
         "protectedRegions": []
       },
@@ -310,8 +310,8 @@
       },
       "reveal": {
         "direction": "right_to_left",
-        "startMs": 25600,
-        "durationMs": 2800,
+        "startMs": 18600,
+        "durationMs": 2000,
         "maskPaddingPx": 16,
         "protectedRegions": []
       },

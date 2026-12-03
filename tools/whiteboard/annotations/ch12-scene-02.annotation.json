@@ -23,7 +23,7 @@
       "reveal": {
         "direction": "left_to_right",
         "startMs": 0,
-        "durationMs": 3500,
+        "durationMs": 1500,
         "maskPaddingPx": 16,
         "protectedRegions": []
       },
@@ -54,8 +54,8 @@
       },
       "reveal": {
         "direction": "left_to_right",
-        "startMs": 3600,
-        "durationMs": 3000,
+        "startMs": 1600,
+        "durationMs": 1500,
         "maskPaddingPx": 16,
         "protectedRegions": []
       },
@@ -86,8 +86,8 @@
       },
       "reveal": {
         "direction": "top_to_bottom",
-        "startMs": 6700,
-        "durationMs": 3000,
+        "startMs": 3200,
+        "durationMs": 2000,
         "maskPaddingPx": 16,
         "protectedRegions": []
       },
@@ -118,8 +118,8 @@
       },
       "reveal": {
         "direction": "left_to_right",
-        "startMs": 9800,
-        "durationMs": 3000,
+        "startMs": 5300,
+        "durationMs": 2000,
         "maskPaddingPx": 16,
         "protectedRegions": []
       },
@@ -150,8 +150,8 @@
       },
       "reveal": {
         "direction": "top_to_bottom",
-        "startMs": 12900,
-        "durationMs": 3500,
+        "startMs": 7400,
+        "durationMs": 2000,
         "maskPaddingPx": 16,
         "protectedRegions": []
       },
@@ -182,8 +182,8 @@
       },
       "reveal": {
         "direction": "left_to_right",
-        "startMs": 16500,
-        "durationMs": 3500,
+        "startMs": 9500,
+        "durationMs": 2500,
         "maskPaddingPx": 16,
         "protectedRegions": []
       },
@@ -200,33 +200,33 @@
       }
     },
     {
-      "id": "probes",
-      "label": "三路测点",
+      "id": "p33",
+      "label": "+3V3 测点",
       "sequence": 7,
-      "narrativeRole": "顺序总览",
-      "subtitle": "三路都合格，才进入 ISP 读签名和烧录。",
+      "narrativeRole": "第三级测量",
+      "subtitle": "最后测稳压器输出的 +3V3，范围是 3.14 到 3.47 伏。",
       "type": "point",
       "region": {
-        "x": 491,
-        "y": 155,
-        "width": 637,
-        "height": 100
+        "x": 1054,
+        "y": 132,
+        "width": 83,
+        "height": 124
       },
       "reveal": {
-        "direction": "left_to_right",
-        "startMs": 20100,
-        "durationMs": 3500,
+        "direction": "top_to_bottom",
+        "startMs": 12100,
+        "durationMs": 2500,
         "maskPaddingPx": 16,
         "protectedRegions": []
       },
       "handPath": {
         "start": [
-          515,
-          205
+          1078,
+          193
         ],
         "end": [
-          1105,
-          205
+          1113,
+          193
         ],
         "easing": "easeInOut"
       }
@@ -246,8 +246,8 @@
       },
       "reveal": {
         "direction": "left_to_right",
-        "startMs": 23700,
-        "durationMs": 1800,
+        "startMs": 16800,
+        "durationMs": 2000,
         "maskPaddingPx": 16,
         "protectedRegions": []
       },
@@ -278,8 +278,8 @@
       },
       "reveal": {
         "direction": "left_to_right",
-        "startMs": 25600,
-        "durationMs": 1400,
+        "startMs": 18900,
+        "durationMs": 2000,
         "maskPaddingPx": 16,
         "protectedRegions": []
       },
